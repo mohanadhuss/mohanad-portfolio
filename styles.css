@@ -108,13 +108,20 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
   border-radius: 999px;
   padding: .72rem 1.6rem;
   font-size: .95rem;
   font-weight: 500;
   transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
 }
+
+/* Inline icons (sprite symbols) */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ic { width: 1.05em; height: 1.05em; flex: none; }
 
 .btn:hover { transform: translateY(-2px); }
 
@@ -214,11 +221,17 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .hero-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
 
 .hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
   font-size: .92rem;
   color: var(--on-dark-muted);
   border-bottom: 1px solid transparent;
   transition: color .2s ease, border-color .2s ease;
 }
+
+.hero-links .ic { width: 1.15em; height: 1.15em; opacity: .85; }
+.hero-links a:hover .ic { opacity: 1; }
 
 .hero-links a:hover { color: var(--green); border-color: var(--green); }
 
@@ -248,6 +261,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 8%; /* face sits ~36% from the top of the photo */
   border-radius: 50%;
 }
 
@@ -293,12 +307,14 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .meta-item p { font-size: .95rem; }
 
 /* ---------- Projects ---------- */
+#projects.section { padding: 74px 0; }
+
 .project {
   background: var(--charcoal-2);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius);
-  padding: 2rem;
-  margin-bottom: 2rem;
+  padding: 1.6rem;
+  margin-bottom: 1.6rem;
 }
 
 .project:last-child { margin-bottom: 0; }
@@ -334,16 +350,17 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .project-body {
   display: grid;
   grid-template-columns: 1.5fr .9fr;
-  gap: 2rem;
-  margin-top: 1.5rem;
+  gap: 1.6rem;
+  margin-top: 1.2rem;
 }
 
 .project-body--solo { grid-template-columns: 1fr; }
 
 .shots {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin-top: 1.2rem;
 }
 
 .project-main > p { color: var(--on-dark-muted); }
@@ -436,16 +453,64 @@ html[dir="rtl"] .project-note { border-radius: 8px 0 0 8px; }
 
 .shot img {
   width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: top;
   border-radius: 12px;
   border: 1px solid var(--line-dark);
   background: #fff;
+  cursor: zoom-in;
+  transition: opacity .2s ease;
 }
+
+.shot img:hover { opacity: .9; }
 
 .shot figcaption {
   font-size: .8rem;
   color: var(--on-dark-muted);
   text-align: center;
 }
+
+/* ---------- Lightbox (click a screenshot to enlarge) ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+  background: rgba(8, 12, 10, .92);
+  cursor: zoom-out;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 12px;
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  background: var(--charcoal-2);
+  color: var(--on-dark);
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.lightbox-close:hover { color: var(--green); border-color: var(--green); }
+.lightbox-close .ic { width: 20px; height: 20px; }
 
 /* ---------- Skills ---------- */
 /* ---------- Skills marquee ---------- */
@@ -644,7 +709,8 @@ html[dir="rtl"] .marquee-item { direction: rtl; }
   .hero-grid,
   .about-grid,
   .project-body,
-  .edu-grid { grid-template-columns: 1fr; }
+  .edu-grid,
+  .shots { grid-template-columns: 1fr; }
 
   .hero-visual { order: -1; }
   .avatar { width: 170px; }

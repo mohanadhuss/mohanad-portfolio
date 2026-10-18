@@ -14,6 +14,7 @@ const translations = {
     "hero.available": "Open to work — jobs & freelance",
     "hero.title": "Computer Science Graduate | Frontend Developer | Automation & AI Agents",
     "hero.bio": "Computer Science graduate building responsive web applications and AI workflow automation. I shipped an AI sales & support assistant with n8n, OpenAI, Telegram and Google Sheets, and a task management app with plain JavaScript.",
+    "hero.name": "Mohanad Hussein",
     "hero.ctaContact": "Contact me",
     "hero.ctaCV": "Download CV",
     "link.email": "Email",
@@ -32,7 +33,7 @@ const translations = {
     "projects.label": "Projects",
     "projects.title": "Selected work",
 
-    "spiron.status": "In development & testing",
+    "spiron.status": "Completed — personal project",
     "spiron.sub": "AI Sales & Support Automation",
     "spiron.desc": "An AI sales and support assistant that answers customer inquiries using product and service information, connecting Telegram with Google Sheets and OpenAI through n8n workflows.",
     "spiron.contrib": "My contribution",
@@ -41,7 +42,7 @@ const translations = {
     "spiron.c3": "Integrated static and dynamic knowledge sources (products, courses, pricing, availability) through AI agent tools.",
     "spiron.c4": "Used JavaScript in n8n Code nodes for message processing, data transformation and lead ID generation.",
     "spiron.c5": "Refined an existing system prompt, built an end-to-end test scenario, and handled ongoing debugging.",
-    "spiron.note": "Note: the project is still in development and testing, and updating customer records in Google Sheets needs further improvement.",
+    "spiron.note": "Note: a private project; the main area for future refinement is updating customer records in Google Sheets.",
     "spiron.private": "Private project — no public demo link is available at the moment.",
     "spiron.capMain": "Main workflow — answering customer inquiries from start to finish",
     "spiron.capSub": "Sub-workflow — lead lookup, saving and updating",
@@ -100,6 +101,9 @@ const translations = {
     "contact.emailBtn": "Send an email",
     "contact.linkedinBtn": "View LinkedIn",
 
+    "lightbox.close": "Close",
+    "lightbox.aria": "Image preview",
+
     "footer.built": "Built with plain HTML, CSS & JavaScript."
   },
 
@@ -113,6 +117,7 @@ const translations = {
     "hero.available": "متاح للعمل — وظائف ومشاريع حرّة",
     "hero.title": "خريج علوم حاسوب | مطوّر واجهات أمامية | أتمتة ووكلاء ذكاء اصطناعي",
     "hero.bio": "خريج علوم حاسوب أعمل على تطبيقات ويب متجاوبة وأتمتة سير عمل بالذكاء الاصطناعي. أنجزت مساعد مبيعات ودعم باستخدام n8n وOpenAI وTelegram وGoogle Sheets، وتطبيق إدارة مهام بـ JavaScript خام.",
+    "hero.name": "مهند حسين",
     "hero.ctaContact": "تواصل معي",
     "hero.ctaCV": "تحميل السيرة الذاتية",
     "link.email": "البريد الإلكتروني",
@@ -131,7 +136,7 @@ const translations = {
     "projects.label": "المشاريع",
     "projects.title": "أعمال مختارة",
 
-    "spiron.status": "قيد التطوير والاختبار",
+    "spiron.status": "مكتمل — مشروع شخصي",
     "spiron.sub": "أتمتة المبيعات والدعم بالذكاء الاصطناعي",
     "spiron.desc": "مساعد مبيعات ودعم يردّ على استفسارات العملاء اعتمادًا على معلومات المنتجات والخدمات، ويربط Telegram مع Google Sheets وOpenAI عبر سير عمل n8n.",
     "spiron.contrib": "مساهمتي في المشروع",
@@ -140,7 +145,7 @@ const translations = {
     "spiron.c3": "دمج مصادر معرفة ثابتة وديناميكية (المنتجات، الدورات، الأسعار، التوفر) عبر أدوات الوكيل الذكي.",
     "spiron.c4": "استخدام JavaScript داخل عقد Code في n8n لمعالجة الرسائل وتحويل البيانات وتوليد معرّفات العملاء.",
     "spiron.c5": "تطوير موجّه النظام (System Prompt) اعتمادًا على نسخة سابقة، وبناء سيناريو اختبار متكامل مع معالجة الأخطاء المستمرة.",
-    "spiron.note": "ملاحظة: ما زال المشروع قيد التطوير والاختبار، وتحديث سجلّات العملاء في Google Sheets بحاجة إلى تحسين إضافي.",
+    "spiron.note": "ملاحظة: مشروع خاص؛ وأبرز ما يمكن تحسينه لاحقًا هو تحديث سجلّات العملاء في Google Sheets.",
     "spiron.private": "مشروع خاص — لا يتوفر رابط تجربة عام حاليًا.",
     "spiron.capMain": "سير العمل الرئيسي — الرد على استفسارات العملاء من البداية للنهاية",
     "spiron.capSub": "سير العمل الفرعي — بحث العميل المحتمل وحفظه وتحديثه",
@@ -199,6 +204,9 @@ const translations = {
     "contact.emailBtn": "أرسل بريدًا إلكترونيًا",
     "contact.linkedinBtn": "عرض ملف LinkedIn",
 
+    "lightbox.close": "إغلاق",
+    "lightbox.aria": "معاينة صورة",
+
     "footer.built": "صُمّم وبُني بـ HTML وCSS وJavaScript خام."
   }
 };
@@ -218,6 +226,11 @@ function applyLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria-label");
+    if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
   });
 
   // Button shows the *other* language
@@ -254,6 +267,38 @@ navMenu.querySelectorAll("a").forEach((link) => {
     navMenu.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
   });
+});
+
+/* ---------- Lightbox: click a project screenshot to enlarge ---------- */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+const lightboxClose = document.getElementById("lightboxClose");
+let lastFocused = null;
+
+function openLightbox(src, alt) {
+  lastFocused = document.activeElement;
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || "";
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  lightboxClose.focus();
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lightboxImg.removeAttribute("src");
+  document.body.style.overflow = "";
+  if (lastFocused) lastFocused.focus();
+}
+
+document.querySelectorAll(".shot img").forEach((img) => {
+  img.addEventListener("click", () => openLightbox(img.src, img.alt));
+});
+
+lightbox.addEventListener("click", closeLightbox);
+lightboxClose.addEventListener("click", (e) => { e.stopPropagation(); closeLightbox(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
 /* ---------- Scroll reveal ---------- */
