@@ -65,7 +65,6 @@ const translations = {
     "skills.tools": "Tools",
     "skills.note": "Levels reflect my current hands-on experience — not future goals.",
 
-    "skill.html": "HTML5 & CSS3",
     "skill.responsive": "Responsive Web Design",
     "skill.js": "JavaScript (ES6+)",
     "skill.dom": "DOM Manipulation",
@@ -77,6 +76,8 @@ const translations = {
     "skill.integrations": "Telegram & Google Sheets Integrations",
     "skill.webhooks": "Webhooks & JSON",
     "skill.memory": "Conversation Memory & Debugging",
+    "skill.agents": "AI Agents",
+    "skills.alsoLabel": "Also working with:",
 
     "level.basic": "Basic",
     "level.intermediate": "Intermediate",
@@ -163,7 +164,6 @@ const translations = {
     "skills.tools": "الأدوات",
     "skills.note": "المستويات تعكس خبرتي العملية الحالية — وليست أهدافًا مستقبلية.",
 
-    "skill.html": "HTML5 وCSS3",
     "skill.responsive": "التصميم المتجاوب",
     "skill.js": "JavaScript (ES6+)",
     "skill.dom": "التعامل مع DOM",
@@ -175,6 +175,8 @@ const translations = {
     "skill.integrations": "تكاملات Telegram وGoogle Sheets",
     "skill.webhooks": "Webhooks وJSON",
     "skill.memory": "ذاكرة المحادثات ومعالجة الأخطاء",
+    "skill.agents": "وكلاء الذكاء الاصطناعي",
+    "skills.alsoLabel": "وأعمل أيضًا مع:",
 
     "level.basic": "أساسي",
     "level.intermediate": "متوسط",
@@ -229,6 +231,14 @@ langBtn.addEventListener("click", () => {
 });
 
 applyLang(currentLang());
+
+/* ---------- Skills marquee: duplicate items for a seamless loop ---------- */
+const marqueeTrack = document.querySelector(".marquee-track");
+if (marqueeTrack) {
+  const clone = marqueeTrack.cloneNode(true);
+  clone.querySelectorAll("*").forEach((el) => el.setAttribute("aria-hidden", "true"));
+  marqueeTrack.append(...clone.children);
+}
 
 /* ---------- Mobile nav ---------- */
 const navToggle = document.getElementById("navToggle");
