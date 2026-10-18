@@ -20,7 +20,7 @@
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -129,7 +129,7 @@
             </div>
           </div>
 
-          <div class="project-body">
+          <div class="project-body project-body--solo">
             <div class="project-main">
               <p data-i18n="spiron.desc">An AI sales and support assistant that answers customer inquiries using product and service information, connecting Telegram with Google Sheets and OpenAI through n8n workflows.</p>
 
@@ -150,12 +150,17 @@
 
               <p class="project-private" data-i18n="spiron.private">Private project — no public demo link is available at the moment.</p>
             </div>
+          </div>
 
-            <div class="project-visual">
-              <div class="diagram-placeholder">
-                <span data-i18n="spiron.diagram">Workflow diagram — placeholder awaiting a sanitized screenshot</span>
-              </div>
-            </div>
+          <div class="shots">
+            <figure class="shot">
+              <img src="assets/spiron-workflow.png" alt="Spiron main workflow in n8n" loading="lazy">
+              <figcaption data-i18n="spiron.capMain">Main workflow — answering customer inquiries from start to finish</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/spiron-subworkflow.png" alt="Spiron lead sub-workflow in n8n" loading="lazy">
+              <figcaption data-i18n="spiron.capSub">Sub-workflow — lead lookup, saving and updating</figcaption>
+            </figure>
           </div>
         </article>
 
@@ -334,6 +339,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

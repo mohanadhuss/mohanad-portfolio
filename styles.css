@@ -330,6 +330,14 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   margin-top: 1.5rem;
 }
 
+.project-body--solo { grid-template-columns: 1fr; }
+
+.shots {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
 .project-main > p { color: var(--on-dark-muted); }
 
 .project-main h4 {

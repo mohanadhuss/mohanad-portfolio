@@ -43,7 +43,8 @@ const translations = {
     "spiron.c5": "Refined an existing system prompt, built an end-to-end test scenario, and handled ongoing debugging.",
     "spiron.note": "Note: the project is still in development and testing, and updating customer records in Google Sheets needs further improvement.",
     "spiron.private": "Private project — no public demo link is available at the moment.",
-    "spiron.diagram": "Workflow diagram — placeholder awaiting a sanitized screenshot",
+    "spiron.capMain": "Main workflow — answering customer inquiries from start to finish",
+    "spiron.capSub": "Sub-workflow — lead lookup, saving and updating",
 
     "taskora.status": "Completed — personal project",
     "taskora.sub": "Task Management Web Application",
@@ -140,7 +141,8 @@ const translations = {
     "spiron.c5": "تطوير موجّه النظام (System Prompt) اعتمادًا على نسخة سابقة، وبناء سيناريو اختبار متكامل مع معالجة الأخطاء المستمرة.",
     "spiron.note": "ملاحظة: ما زال المشروع قيد التطوير والاختبار، وتحديث سجلّات العملاء في Google Sheets بحاجة إلى تحسين إضافي.",
     "spiron.private": "مشروع خاص — لا يتوفر رابط تجربة عام حاليًا.",
-    "spiron.diagram": "مخطط سير العمل — صورة مؤقتة بانتظار لقطة شاشة بعد إخفاء البيانات الحساسة",
+    "spiron.capMain": "سير العمل الرئيسي — الرد على استفسارات العملاء من البداية للنهاية",
+    "spiron.capSub": "سير العمل الفرعي — بحث العميل المحتمل وحفظه وتحديثه",
 
     "taskora.status": "مكتمل — مشروع شخصي",
     "taskora.sub": "تطبيق ويب لإدارة المهام",
