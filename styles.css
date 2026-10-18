@@ -466,14 +466,26 @@ html[dir="rtl"] .project-note { border-radius: 8px 0 0 8px; }
   animation: marquee-move 45s linear infinite;
 }
 
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
 @keyframes marquee-move {
   from { transform: translateX(-50%); }
   to   { transform: translateX(0); }
 }
 
-html[dir="rtl"] .marquee-track { animation-direction: reverse; }
+/* RTL: Chrome positions the track from its CONTAINING BLOCK's direction,
+   so the marquee box itself must be ltr — otherwise the track anchors from
+   the right edge, the leftward RTL motion drags it out of frame and the strip
+   runs out of content. Item order stays right-to-left (first skill on the
+   right) while the loop runs endlessly: Arabic right-to-left, English
+   left-to-right. */
+html[dir="rtl"] .marquee { direction: ltr; }
+
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+  direction: ltr;
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .marquee-item { direction: rtl; }
 
 .marquee-item {
   flex: none;
