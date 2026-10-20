@@ -520,32 +520,31 @@ html[dir="rtl"] .project-note { border-radius: 8px 0 0 8px; }
   padding: 1.3rem 0;
   border-top: 1px solid var(--line-dark);
   border-bottom: 1px solid var(--line-dark);
+  cursor: grab;
+  touch-action: pan-y; /* horizontal drags are ours; vertical scroll stays native */
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
+
+.marquee.is-dragging { cursor: grabbing; }
 
 .marquee-track {
   display: flex;
   gap: 1rem;
   width: max-content;
-  animation: marquee-move 45s linear infinite;
-}
-
-@keyframes marquee-move {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
+  will-change: transform; /* position is driven by script.js (auto-scroll + drag) */
 }
 
 /* RTL: Chrome positions the track from its CONTAINING BLOCK's direction,
    so the marquee box itself must be ltr — otherwise the track anchors from
-   the right edge, the leftward RTL motion drags it out of frame and the strip
-   runs out of content. Item order stays right-to-left (first skill on the
-   right) while the loop runs endlessly: Arabic right-to-left, English
-   left-to-right. */
+   the right edge and the strip runs out of content. Item order stays
+   right-to-left (first skill on the right); the script drives the endless
+   motion: Arabic right-to-left, English left-to-right, drag to scrub. */
 html[dir="rtl"] .marquee { direction: ltr; }
 
 html[dir="rtl"] .marquee-track {
-  animation-direction: reverse;
   direction: ltr;
   flex-direction: row-reverse;
 }
@@ -563,12 +562,14 @@ html[dir="rtl"] .marquee-item { direction: rtl; }
   background: var(--charcoal-2);
   border: 1px solid var(--line-dark);
   border-radius: 14px;
-  transition: transform .25s ease, border-color .25s ease;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
 }
 
 .marquee-item:hover {
-  transform: translateY(-4px);
-  border-color: rgba(87, 184, 127, .45);
+  transform: translateY(-7px) scale(1.06);
+  background: var(--charcoal-3);
+  border-color: rgba(87, 184, 127, .55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4), 0 0 24px rgba(87, 184, 127, .38), 0 0 0 1px rgba(87, 184, 127, .22);
 }
 
 .marquee-item img { width: 32px; height: 32px; }
@@ -754,6 +755,6 @@ html[dir="rtl"] .marquee-item { direction: rtl; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .avatar-ring { animation: none; }
-  .marquee-track { animation: none; }
+  .marquee-item { transition: none; } /* the script already stops auto-scroll under reduced motion */
   .btn:hover { transform: none; }
 }

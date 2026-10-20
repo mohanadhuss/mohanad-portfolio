@@ -245,12 +245,90 @@ langBtn.addEventListener("click", () => {
 
 applyLang(currentLang());
 
-/* ---------- Skills marquee: duplicate items for a seamless loop ---------- */
+/* ---------- Skills marquee: endless auto-scroll + drag (mouse & touch) ---------- */
+const marquee = document.querySelector(".marquee");
 const marqueeTrack = document.querySelector(".marquee-track");
-if (marqueeTrack) {
+
+if (marquee && marqueeTrack) {
+  // Duplicate items so the loop never runs out of content
   const clone = marqueeTrack.cloneNode(true);
   clone.querySelectorAll("*").forEach((el) => el.setAttribute("aria-hidden", "true"));
   marqueeTrack.append(...clone.children);
+
+  const SPEED = 36; // px per second (same pace as the old 45s loop)
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let halfWidth = 0; // width of one copy = the loop period
+  let x = 0;         // current translateX in px, kept within [-halfWidth, 0]
+  let dragging = false;
+  let lastPointerX = 0;
+  let lastTime = 0;
+
+  function wrap() {
+    if (halfWidth <= 0) return;
+    while (x >= 0) x -= halfWidth;
+    while (x <= -halfWidth) x += halfWidth;
+  }
+
+  function draw() {
+    marqueeTrack.style.transform = "translateX(" + x + "px)";
+  }
+
+  function measure() {
+    const prev = halfWidth;
+    halfWidth = marqueeTrack.scrollWidth / 2;
+    if (prev > 0 && halfWidth > 0) x = (x / prev) * halfWidth; // keep phase on resize
+    wrap();
+    draw();
+  }
+
+  measure();
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(marqueeTrack);
+
+  function tick(now) {
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 0;
+    lastTime = now;
+    if (!dragging) {
+      // English scrolls left-to-right, Arabic right-to-left
+      x += (document.documentElement.lang === "ar" ? -1 : 1) * SPEED * dt;
+      wrap();
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if (!reduceMotion) requestAnimationFrame(tick);
+
+  /* Drag to scrub — mouse or touch. Vertical page scrolling stays native. */
+  marquee.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragging = true;
+    lastPointerX = e.clientX;
+    lastTime = 0;
+    marquee.classList.add("is-dragging");
+    try { marquee.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  marquee.addEventListener("pointermove", (e) => {
+    if (!dragging || !e.isPrimary) return;
+    x += e.clientX - lastPointerX;
+    lastPointerX = e.clientX;
+    wrap();
+    draw();
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    lastTime = 0; // resume the auto-scroll without a time jump
+    marquee.classList.remove("is-dragging");
+    try { marquee.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+
+  marquee.addEventListener("pointerup", endDrag);
+  marquee.addEventListener("pointercancel", endDrag);
+  marquee.addEventListener("dragstart", (e) => e.preventDefault());
 }
 
 /* ---------- Mobile nav ---------- */
