@@ -800,7 +800,8 @@ html[dir="rtl"] .marquee-item { direction: rtl; }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: .6rem;
   font-size: .88rem;
   color: var(--on-dark-muted);

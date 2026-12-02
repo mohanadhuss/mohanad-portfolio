@@ -113,8 +113,6 @@ const translations = {
     "lightbox.close": "Close",
     "lightbox.aria": "Image preview",
     "top.aria": "Back to top",
-
-    "footer.built": "Built with plain HTML, CSS & JavaScript."
   },
 
   ar: {
@@ -225,9 +223,7 @@ const translations = {
 
     "lightbox.close": "إغلاق",
     "lightbox.aria": "معاينة صورة",
-    "top.aria": "العودة إلى الأعلى",
-
-    "footer.built": "صُمّم وبُني بـ HTML وCSS وJavaScript خام."
+    "top.aria": "العودة إلى الأعلى"
   }
 };
 
