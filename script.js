@@ -255,6 +255,9 @@ function applyLang(lang) {
   langBtn.textContent = lang === "ar" ? "English" : "العربية";
 
   try { localStorage.setItem("mh-lang", lang); } catch (e) {}
+
+  // Let other components (e.g. the skills marquee) react to the switch
+  document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
 }
 
 langBtn.addEventListener("click", () => {
@@ -268,47 +271,67 @@ const marquee = document.querySelector(".marquee");
 const marqueeTrack = document.querySelector(".marquee-track");
 
 if (marquee && marqueeTrack) {
-  // Duplicate items so the loop never runs out of content
-  const clone = marqueeTrack.cloneNode(true);
-  clone.querySelectorAll("*").forEach((el) => el.setAttribute("aria-hidden", "true"));
-  marqueeTrack.append(...clone.children);
+  const gap = parseFloat(getComputedStyle(marqueeTrack).columnGap) || 0;
 
-  const SPEED = 36; // px per second (same pace as the old 45s loop)
+  // Move the cards into one group, then add an identical copy so the
+  // loop can wrap without ever showing an empty edge.
+  const group = document.createElement("div");
+  group.className = "marquee-group";
+  while (marqueeTrack.firstElementChild) group.append(marqueeTrack.firstElementChild);
+  group.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+
+  const clone = group.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.querySelectorAll("*").forEach((el) => el.setAttribute("aria-hidden", "true"));
+  marqueeTrack.append(group, clone);
+
+  const SPEED = 36; // px per second
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let halfWidth = 0; // width of one copy = the loop period
-  let x = 0;         // current translateX in px, kept within [-halfWidth, 0]
+  let period = 0;    // distance between the two identical copies
+  let x = 0;         // current translateX in px, kept within (-period, 0]
   let dragging = false;
   let lastPointerX = 0;
   let lastTime = 0;
 
+  // English: cards travel left -> right. Arabic: cards travel right -> left.
+  const direction = () => (document.documentElement.lang === "ar" ? -1 : 1);
+
   function wrap() {
-    if (halfWidth <= 0) return;
-    while (x >= 0) x -= halfWidth;
-    while (x <= -halfWidth) x += halfWidth;
+    if (period <= 0) return;
+    while (x > 0) x -= period;
+    while (x <= -period) x += period;
   }
 
   function draw() {
     marqueeTrack.style.transform = "translateX(" + x + "px)";
   }
 
+  // Show the first card where that language starts reading:
+  // English at the left edge, Arabic at the right edge.
+  function homePhase() {
+    const w = marquee.clientWidth;
+    const g = group.offsetWidth;
+    return direction() === 1 ? 0 : Math.min(0, w - g);
+  }
+
   function measure() {
-    const prev = halfWidth;
-    halfWidth = marqueeTrack.scrollWidth / 2;
-    if (prev > 0 && halfWidth > 0) x = (x / prev) * halfWidth; // keep phase on resize
+    period = group.offsetWidth + gap;
+    x = homePhase();
     wrap();
     draw();
   }
 
   measure();
-  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(marqueeTrack);
+
+  window.addEventListener("resize", measure, { passive: true });
+  document.addEventListener("langchange", () => { measure(); lastTime = 0; });
 
   function tick(now) {
     const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 0;
     lastTime = now;
     if (!dragging) {
-      // English scrolls left-to-right, Arabic right-to-left
-      x += (document.documentElement.lang === "ar" ? -1 : 1) * SPEED * dt;
+      x += direction() * SPEED * dt;
       wrap();
       draw();
     }

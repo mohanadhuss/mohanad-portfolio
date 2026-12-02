@@ -639,6 +639,12 @@ html[dir="rtl"] .project-note { border-radius: 8px 0 0 8px; }
   will-change: transform; /* position is driven by script.js (auto-scroll + drag) */
 }
 
+.marquee-group {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+}
+
 /* RTL: Chrome positions the track from its CONTAINING BLOCK's direction,
    so the marquee box itself must be ltr — otherwise the track anchors from
    the right edge and the strip runs out of content. Item order stays
@@ -650,6 +656,8 @@ html[dir="rtl"] .marquee-track {
   direction: ltr;
   flex-direction: row-reverse;
 }
+
+html[dir="rtl"] .marquee-group { flex-direction: row-reverse; }
 
 html[dir="rtl"] .marquee-item { direction: rtl; }
 
