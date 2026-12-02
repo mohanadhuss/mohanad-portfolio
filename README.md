@@ -34,11 +34,16 @@ Just open `index.html` in a browser — no server required.
 
 ## Add project screenshots
 
-- Replace the Spiron `.diagram-placeholder` block with a sanitized workflow image:
+- Drop sanitized N-Pulse AI screenshots into `assets/` (e.g. `npulse-form.png`, `npulse-workflow.png`) and reference them in the `<!-- N-Pulse AI -->` project block:
   ```html
-  <img src="assets/spiron-workflow.png" alt="Spiron workflow diagram">
+  <div class="shots">
+    <figure class="shot">
+      <img src="assets/npulse-form.png" alt="N-Pulse AI citizen reporting form" loading="lazy">
+      <figcaption data-i18n="npulse.cap1">Citizen reporting form</figcaption>
+    </figure>
+  </div>
   ```
-- **Before uploading:** hide client names/numbers, API keys, tokens and sheet URLs.
+- **Before uploading:** hide names, phone numbers, emails, API keys, tokens and project URLs.
 
 ## CV file
 
@@ -57,6 +62,6 @@ To update it later: edit the `.docx`, export it as PDF, replace `assets/Mohanad_
 - [ ] Taskora repository URL is correct (`github.com/mohanadhuss/TASKORA` — verify it opens).
 - [ ] University name matches your official documents: *Al-Zarqa Private University*.
 - [ ] Personal photo added (replace MH placeholder).
-- [ ] Spiron screenshots sanitized (no client data, no keys).
+- [ ] N-Pulse AI screenshots sanitized (no citizen data, no keys, no live URLs).
 - [ ] CV exported to PDF and link updated.
 - [ ] Proofread both English and Arabic versions (toggle the language button).

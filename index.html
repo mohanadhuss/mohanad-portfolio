@@ -162,47 +162,53 @@
         <p class="section-label reveal" data-i18n="projects.label">Projects</p>
         <h2 class="section-title reveal" data-i18n="projects.title">Selected work</h2>
 
-        <!-- Spiron -->
+        <!-- N-Pulse AI -->
         <article class="project reveal">
           <div class="project-head">
             <div>
-              <span class="status-pill status-pill--done" data-i18n="spiron.status">Completed — personal project</span>
-              <h3>Spiron Sales Assistant <span class="project-year">2026</span></h3>
-              <p class="project-sub" data-i18n="spiron.sub">AI Sales &amp; Support Automation</p>
+              <span class="status-pill status-pill--done" data-i18n="npulse.status">Completed — personal project</span>
+              <h3>N-Pulse AI <span class="project-year">2026</span></h3>
+              <p class="project-sub" data-i18n="npulse.sub">AI-Powered Citizen Report Intake &amp; Triage</p>
             </div>
           </div>
 
           <div class="project-body project-body--solo">
             <div class="project-main">
-              <p data-i18n="spiron.desc">An AI sales and support assistant that answers customer inquiries using product and service information, connecting Telegram with Google Sheets and OpenAI through n8n workflows.</p>
+              <p data-i18n="npulse.desc">A smart neighborhood issue-reporting platform built on n8n. Citizens submit reports (roads, water, electricity, waste, public safety) through a web form, an AI agent classifies each one using a RAG knowledge base, and the report is stored, tracked and routed to the responsible department.</p>
 
-              <h4 data-i18n="spiron.contrib">My contribution</h4>
+              <h4 data-i18n="npulse.contrib">My contribution</h4>
               <ul class="check-list">
-                <li data-i18n="spiron.c1">Developed the conversation workflow and its integrations (Telegram, Google Sheets, OpenAI).</li>
-                <li data-i18n="spiron.c2">Built a sub-workflow for lead lookup, saving and updating, with conversation memory, returning-customer recognition and confirmation steps.</li>
-                <li data-i18n="spiron.c3">Integrated static and dynamic knowledge sources (products, courses, pricing, availability) through AI agent tools.</li>
-                <li data-i18n="spiron.c4">Used JavaScript in n8n Code nodes for message processing, data transformation and lead ID generation.</li>
-                <li data-i18n="spiron.c5">Refined an existing system prompt, built an end-to-end test scenario, and handled ongoing debugging.</li>
+                <li data-i18n="npulse.c1">Built the end-to-end intake workflow: form → validation → AI classification → tracking ID → Supabase, Google Sheets and confirmation email.</li>
+                <li data-i18n="npulse.c2">Designed a five-document RAG knowledge base and a separate ingestion workflow that embeds and indexes it into Pinecone.</li>
+                <li data-i18n="npulse.c3">Implemented an AI agent (OpenAI + Pinecone) that assigns department, priority and category from free-text reports.</li>
+                <li data-i18n="npulse.c4">Built a secure SCRM webhook protected by Supabase JWT, with department authorization and proper 400/401/403/404 responses.</li>
+                <li data-i18n="npulse.c5">Added employee notifications with formatted RTL emails, Supabase Storage image uploads and a Google Sheets backup.</li>
               </ul>
 
-              <p class="project-note" data-i18n="spiron.note">Note: a private project; the main area for future refinement is updating customer records in Google Sheets.</p>
+              <p class="project-note" data-i18n="npulse.note">Open source: every n8n workflow, the RAG knowledge base and a full setup guide are published on GitHub.</p>
 
               <ul class="tags">
-                <li>n8n</li><li>OpenAI</li><li>Telegram Bot</li><li>Google Sheets</li><li>JavaScript</li><li>System Prompts</li>
+                <li>n8n</li><li>OpenAI</li><li>Pinecone (RAG)</li><li>Supabase</li><li>Google Sheets</li><li>Gmail</li><li>JavaScript</li>
               </ul>
 
-              <p class="project-private" data-i18n="spiron.private">Private project — no public demo link is available at the moment.</p>
+              <div class="project-links">
+                <a class="btn btn-primary btn-sm" href="https://github.com/mohanadhuss/n-pulse-ai" target="_blank" rel="noopener" data-i18n="npulse.repo">GitHub repository</a>
+              </div>
             </div>
           </div>
 
-          <div class="shots">
+          <div class="shots shots--stack">
             <figure class="shot">
-              <img src="assets/spiron-workflow.png" alt="Spiron main workflow in n8n" loading="lazy">
-              <figcaption data-i18n="spiron.capMain">Main workflow — answering customer inquiries from start to finish</figcaption>
+              <img src="assets/npulse-1.png" alt="N-Pulse AI citizen report intake workflow" loading="lazy">
+              <figcaption data-i18n="npulse.cap1">Citizen report intake — AI processing, storage and confirmation</figcaption>
             </figure>
             <figure class="shot">
-              <img src="assets/spiron-subworkflow.png" alt="Spiron lead sub-workflow in n8n" loading="lazy">
-              <figcaption data-i18n="spiron.capSub">Sub-workflow — lead lookup, saving and updating</figcaption>
+              <img src="assets/npulse-2.png" alt="N-Pulse AI employee report update API" loading="lazy">
+              <figcaption data-i18n="npulse.cap2">Employee update API — authentication, authorization and citizen reply</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/npulse-3.png" alt="N-Pulse AI new report employee notification" loading="lazy">
+              <figcaption data-i18n="npulse.cap3">New report → employee notification flow</figcaption>
             </figure>
           </div>
         </article>

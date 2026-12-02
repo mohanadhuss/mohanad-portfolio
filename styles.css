@@ -363,6 +363,9 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
   margin-top: 1.2rem;
 }
 
+.shots--stack { grid-template-columns: 1fr; }
+.shots--stack .shot img { max-height: none; object-fit: contain; }
+
 .project-main > p { color: var(--on-dark-muted); }
 
 .project-main h4 {
