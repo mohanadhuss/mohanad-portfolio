@@ -59,7 +59,7 @@
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -240,19 +240,65 @@
             </div>
           </div>
 
-          <div class="shots shots--stack">
-            <figure class="shot">
-              <img src="assets/npulse-1.png" alt="N-Pulse AI citizen report intake workflow" loading="lazy">
-              <figcaption data-i18n="npulse.cap1">Citizen report intake — AI processing, storage and confirmation</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="assets/npulse-2.png" alt="N-Pulse AI employee report update API" loading="lazy">
-              <figcaption data-i18n="npulse.cap2">Employee update API — authentication, authorization and citizen reply</figcaption>
-            </figure>
-            <figure class="shot">
-              <img src="assets/npulse-3.png" alt="N-Pulse AI new report employee notification" loading="lazy">
-              <figcaption data-i18n="npulse.cap3">New report → employee notification flow</figcaption>
-            </figure>
+          <div class="flow">
+            <div class="flow-head">
+              <h4 data-i18n="npulse.how">How it works</h4>
+              <p data-i18n="npulse.howSub">Three n8n workflows behind the platform — tap a step to preview it.</p>
+            </div>
+
+            <input class="flow-input" type="radio" name="npulse-flow" id="npflow-1" checked>
+            <input class="flow-input" type="radio" name="npulse-flow" id="npflow-2">
+            <input class="flow-input" type="radio" name="npulse-flow" id="npflow-3">
+
+            <div class="flow-nav">
+              <label for="npflow-1">
+                <span class="flow-num">01</span>
+                <span class="flow-tab" data-i18n="npulse.tab1">Report intake</span>
+              </label>
+              <label for="npflow-2">
+                <span class="flow-num">02</span>
+                <span class="flow-tab" data-i18n="npulse.tab2">Employee update</span>
+              </label>
+              <label for="npflow-3">
+                <span class="flow-num">03</span>
+                <span class="flow-tab" data-i18n="npulse.tab3">Alerting</span>
+              </label>
+            </div>
+
+            <div class="flow-stage">
+              <div class="flow-pane">
+                <figure class="shot">
+                  <div class="flow-bar">
+                    <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="flow-title">n8n · Citizen Report Intake</span>
+                  </div>
+                  <img src="assets/npulse-1.png" alt="N-Pulse AI citizen report intake workflow" loading="lazy">
+                </figure>
+                <p class="flow-desc" data-i18n="npulse.cap1">Citizens submit a report, the AI classifies it with the RAG knowledge base, then it is stored and a confirmation is sent.</p>
+              </div>
+
+              <div class="flow-pane">
+                <figure class="shot">
+                  <div class="flow-bar">
+                    <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="flow-title">n8n · Employee Report Update API</span>
+                  </div>
+                  <img src="assets/npulse-2.png" alt="N-Pulse AI employee report update API" loading="lazy">
+                </figure>
+                <p class="flow-desc" data-i18n="npulse.cap2">The employee's identity and department are verified, the report is updated, the citizen is notified and a backup is saved.</p>
+              </div>
+
+              <div class="flow-pane">
+                <figure class="shot">
+                  <div class="flow-bar">
+                    <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="flow-title">n8n · New Report Alert</span>
+                  </div>
+                  <img src="assets/npulse-3.png" alt="N-Pulse AI new report employee notification" loading="lazy">
+                </figure>
+                <p class="flow-desc" data-i18n="npulse.cap3">A new report triggers a lookup for the responsible employee and sends an instant email alert with the report details.</p>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -454,6 +500,6 @@
     <img src="" alt="">
   </div>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

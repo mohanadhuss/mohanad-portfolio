@@ -34,15 +34,8 @@ Just open `index.html` in a browser — no server required.
 
 ## Add project screenshots
 
-- Drop sanitized N-Pulse AI screenshots into `assets/` (e.g. `npulse-form.png`, `npulse-workflow.png`) and reference them in the `<!-- N-Pulse AI -->` project block:
-  ```html
-  <div class="shots">
-    <figure class="shot">
-      <img src="assets/npulse-form.png" alt="N-Pulse AI citizen reporting form" loading="lazy">
-      <figcaption data-i18n="npulse.cap1">Citizen reporting form</figcaption>
-    </figure>
-  </div>
-  ```
+- N-Pulse AI diagrams live in `assets/npulse-1.png` … `npulse-3.png` and are shown through the `.flow` viewer (CSS-only tabs) inside the N-Pulse project block.
+- To swap an image, keep the same file name or update the `<img src>` inside the matching `.flow-pane`.
 - **Before uploading:** hide names, phone numbers, emails, API keys, tokens and project URLs.
 
 ## CV files
