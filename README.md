@@ -45,10 +45,16 @@ Just open `index.html` in a browser — no server required.
   ```
 - **Before uploading:** hide names, phone numbers, emails, API keys, tokens and project URLs.
 
-## CV file
+## CV files
 
-The Download CV button links to `assets/Mohanad_Hussein_CV.pdf` (converted from `Mohanad_Hussein_CV_General_Updated.docx`).
-To update it later: edit the `.docx`, export it as PDF, replace `assets/Mohanad_Hussein_CV.pdf`, and keep the same file name so the link stays valid.
+Two ATS-friendly CV variants live in `assets/` (DOCX + PDF, generated from the same content):
+
+| Variant | Files | Linked from |
+|---|---|---|
+| Junior Frontend Developer | `Mohanad_Hussein_CV_Frontend.docx` / `.pdf` | Hero button “CV — Frontend” |
+| AI Automation / n8n | `Mohanad_Hussein_CV_Automation.docx` / `.pdf` | Hero button “CV — Automation” |
+
+Keep the same file names when updating so the buttons keep working. Both CVs are single-column, use standard headings and contain no tables, images or text boxes (ATS-safe).
 
 ## Publish on GitHub Pages
 
@@ -63,5 +69,6 @@ To update it later: edit the `.docx`, export it as PDF, replace `assets/Mohanad_
 - [ ] University name matches your official documents: *Al-Zarqa Private University*.
 - [ ] Personal photo added (replace MH placeholder).
 - [ ] N-Pulse AI screenshots sanitized (no citizen data, no keys, no live URLs).
-- [ ] CV exported to PDF and link updated.
+- [ ] Both CVs updated (content + PDF export) and links verified.
+- [ ] Open Graph image (`assets/og-image.png`) matches the current headline.
 - [ ] Proofread both English and Arabic versions (toggle the language button).

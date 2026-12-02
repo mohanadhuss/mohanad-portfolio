@@ -3,8 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohanad Hussein — Frontend Developer & Automation</title>
-  <meta name="description" content="Portfolio of Mohanad Hussein, Computer Science graduate focused on frontend development and AI workflow automation.">
+  <title>Mohanad Hussein — Frontend Developer &amp; AI Automation</title>
+  <meta name="description" content="Portfolio of Mohanad Hussein, Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <meta name="author" content="Mohanad Hussein">
+  <link rel="canonical" href="https://mohanadhuss.github.io/mohanad-portfolio/">
+  <meta name="theme-color" content="#14181b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohanad Hussein — Portfolio">
+  <meta property="og:title" content="Mohanad Hussein — Frontend Developer &amp; AI Automation">
+  <meta property="og:description" content="Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <meta property="og:url" content="https://mohanadhuss.github.io/mohanad-portfolio/">
+  <meta property="og:image" content="https://mohanadhuss.github.io/mohanad-portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mohanad Hussein — Frontend & AI Automation">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_JO">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohanad Hussein — Frontend Developer &amp; AI Automation">
+  <meta name="twitter:description" content="Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <meta name="twitter:image" content="https://mohanadhuss.github.io/mohanad-portfolio/assets/og-image.png">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohanad Hussein",
+    "jobTitle": "Frontend Developer & AI Automation",
+    "email": "mailto:mohanadhuss03@gmail.com",
+    "url": "https://mohanadhuss.github.io/mohanad-portfolio/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Al-Zarqa Private University" },
+    "knowsAbout": ["JavaScript", "HTML5", "CSS3", "n8n", "OpenAI", "RAG", "Pinecone", "Supabase"],
+    "sameAs": ["https://github.com/mohanadhuss", "https://linkedin.com/in/mohanadhussein"]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +59,7 @@
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -82,16 +121,20 @@
           <p class="badge" data-i18n="hero.available">Open to work — jobs &amp; freelance</p>
           <h1 data-i18n="hero.name">Mohanad Hussein</h1>
           <p class="hero-role" data-i18n="hero.title">Computer Science Graduate | Frontend Developer | Automation &amp; AI Agents</p>
-          <p class="hero-bio" data-i18n="hero.bio">Computer Science graduate building responsive web applications and AI workflow automation. I shipped an AI sales &amp; support assistant with n8n, OpenAI, Telegram and Google Sheets, and a task management app with plain JavaScript.</p>
+          <p class="hero-bio" data-i18n="hero.bio">Computer Science graduate building responsive web applications and AI workflow automation. I built an AI-powered citizen report platform with n8n, OpenAI, Pinecone and Supabase, plus a task management app with plain JavaScript.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">
               <svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg>
               <span data-i18n="hero.ctaContact">Contact me</span>
             </a>
-            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV.pdf" download>
+            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV_Frontend.pdf" download>
               <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
-              <span data-i18n="hero.ctaCV">Download CV</span>
+              <span data-i18n="hero.ctaCVFrontend">CV — Frontend</span>
+            </a>
+            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV_Automation.pdf" download>
+              <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="hero.ctaCVAutomation">CV — Automation</span>
             </a>
           </div>
 
@@ -308,6 +351,11 @@
               <span class="level level--high" data-i18n="level.strong">Strong</span>
             </div>
             <div class="marquee-item">
+              <img src="assets/icons/supabase.svg" alt="" loading="lazy">
+              <span class="name">Supabase</span>
+              <span class="level level--mid" data-i18n="level.intermediate">Intermediate</span>
+            </div>
+            <div class="marquee-item">
               <img src="assets/icons/telegram.svg" alt="" loading="lazy">
               <span class="name">Telegram</span>
               <span class="level level--high" data-i18n="level.strong">Strong</span>
@@ -328,8 +376,10 @@
             <li data-i18n="skill.storage">Local Storage</li>
             <li data-i18n="skill.crud">CRUD Operations</li>
             <li data-i18n="skill.agents">AI Agents</li>
+            <li data-i18n="skill.rag">Pinecone (RAG)</li>
             <li data-i18n="skill.prompts">System Prompts</li>
             <li data-i18n="skill.webhooks">Webhooks &amp; JSON</li>
+            <li data-i18n="skill.jwt">JWT Authentication</li>
             <li data-i18n="skill.memory">Conversation Memory &amp; Debugging</li>
           </ul>
         </div>
@@ -404,6 +454,6 @@
     <img src="" alt="">
   </div>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

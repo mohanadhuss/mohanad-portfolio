@@ -16,7 +16,8 @@ const translations = {
     "hero.bio": "Computer Science graduate building responsive web applications and AI workflow automation. I built an AI-powered citizen report platform with n8n, OpenAI, Pinecone and Supabase, plus a task management app with plain JavaScript.",
     "hero.name": "Mohanad Hussein",
     "hero.ctaContact": "Contact me",
-    "hero.ctaCV": "Download CV",
+    "hero.ctaCVFrontend": "CV — Frontend",
+    "hero.ctaCVAutomation": "CV — Automation",
     "link.email": "Email",
 
     "about.label": "About",
@@ -79,6 +80,8 @@ const translations = {
     "skill.webhooks": "Webhooks & JSON",
     "skill.memory": "Conversation Memory & Debugging",
     "skill.agents": "AI Agents",
+    "skill.rag": "Pinecone (RAG)",
+    "skill.jwt": "JWT Authentication",
     "skills.alsoLabel": "Also working with:",
 
     "level.basic": "Basic",
@@ -120,7 +123,8 @@ const translations = {
     "hero.bio": "خريج علوم حاسوب أعمل على تطبيقات ويب متجاوبة وأتمتة سير عمل بالذكاء الاصطناعي. أنجزت منصة بلاغات مواطنين بالذكاء الاصطناعي باستخدام n8n وOpenAI وPinecone وSupabase، وتطبيق إدارة مهام بـ JavaScript خام.",
     "hero.name": "مهند حسين",
     "hero.ctaContact": "تواصل معي",
-    "hero.ctaCV": "تحميل السيرة الذاتية",
+    "hero.ctaCVFrontend": "السيرة — واجهات",
+    "hero.ctaCVAutomation": "السيرة — أتمتة",
     "link.email": "البريد الإلكتروني",
 
     "about.label": "نبذة",
@@ -183,6 +187,8 @@ const translations = {
     "skill.webhooks": "Webhooks وJSON",
     "skill.memory": "ذاكرة المحادثات ومعالجة الأخطاء",
     "skill.agents": "وكلاء الذكاء الاصطناعي",
+    "skill.rag": "Pinecone (RAG)",
+    "skill.jwt": "مصادقة JWT",
     "skills.alsoLabel": "وأعمل أيضًا مع:",
 
     "level.basic": "أساسي",
