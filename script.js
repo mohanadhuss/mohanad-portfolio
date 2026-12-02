@@ -112,6 +112,7 @@ const translations = {
 
     "lightbox.close": "Close",
     "lightbox.aria": "Image preview",
+    "top.aria": "Back to top",
 
     "footer.built": "Built with plain HTML, CSS & JavaScript."
   },
@@ -224,6 +225,7 @@ const translations = {
 
     "lightbox.close": "إغلاق",
     "lightbox.aria": "معاينة صورة",
+    "top.aria": "العودة إلى الأعلى",
 
     "footer.built": "صُمّم وبُني بـ HTML وCSS وJavaScript خام."
   }
@@ -439,6 +441,37 @@ if (prefersReduced || !("IntersectionObserver" in window)) {
   );
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+/* ---------- Back to top ---------- */
+const toTop = document.getElementById("toTop");
+
+if (toTop) {
+  const SHOW_AFTER = 420; // px scrolled before the button appears
+  let ticking = false;
+
+  function syncToTop() {
+    toTop.classList.toggle("is-visible", window.scrollY > SHOW_AFTER);
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(syncToTop);
+  }, { passive: true });
+
+  syncToTop();
+
+  toTop.addEventListener("click", () => {
+    // Smooth by default (html { scroll-behavior: smooth });
+    // instantly when the visitor asked for reduced motion.
+    window.scrollTo({ top: 0, left: 0 });
+
+    // Keep keyboard users anchored somewhere sensible after the jump.
+    const logo = document.querySelector(".logo");
+    if (logo) logo.focus({ preventScroll: true });
+  });
 }
 
 /* ---------- Footer year ---------- */
