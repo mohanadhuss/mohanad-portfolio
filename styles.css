@@ -384,6 +384,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .flow-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 .flow-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.flow-nav--2 { grid-template-columns: repeat(2, 1fr); }
 .flow-nav label {
   display: flex;
   align-items: center;
@@ -402,26 +403,26 @@ button { font: inherit; cursor: pointer; background: none; border: none; color: 
 .flow-nav label:hover { color: var(--on-dark); border-color: rgba(255, 255, 255, .18); }
 .flow-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; color: var(--green); letter-spacing: .06em; }
 
-#npflow-1:checked ~ .flow-nav label[for="npflow-1"],
-#npflow-2:checked ~ .flow-nav label[for="npflow-2"],
-#npflow-3:checked ~ .flow-nav label[for="npflow-3"] {
+.flow-input:nth-of-type(1):checked ~ .flow-nav label:nth-child(1),
+.flow-input:nth-of-type(2):checked ~ .flow-nav label:nth-child(2),
+.flow-input:nth-of-type(3):checked ~ .flow-nav label:nth-child(3) {
   color: var(--on-dark);
   background: rgba(87, 184, 127, .10);
   border-color: rgba(87, 184, 127, .42);
 }
 
-#npflow-1:focus-visible ~ .flow-nav label[for="npflow-1"],
-#npflow-2:focus-visible ~ .flow-nav label[for="npflow-2"],
-#npflow-3:focus-visible ~ .flow-nav label[for="npflow-3"] {
+.flow-input:nth-of-type(1):focus-visible ~ .flow-nav label:nth-child(1),
+.flow-input:nth-of-type(2):focus-visible ~ .flow-nav label:nth-child(2),
+.flow-input:nth-of-type(3):focus-visible ~ .flow-nav label:nth-child(3) {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
 
 .flow-stage { margin-top: .85rem; }
 .flow-pane { display: none; }
-#npflow-1:checked ~ .flow-stage .flow-pane:nth-child(1),
-#npflow-2:checked ~ .flow-stage .flow-pane:nth-child(2),
-#npflow-3:checked ~ .flow-stage .flow-pane:nth-child(3) { display: block; animation: flowIn .28s ease both; }
+.flow-input:nth-of-type(1):checked ~ .flow-stage .flow-pane:nth-child(1),
+.flow-input:nth-of-type(2):checked ~ .flow-stage .flow-pane:nth-child(2),
+.flow-input:nth-of-type(3):checked ~ .flow-stage .flow-pane:nth-child(3) { display: block; animation: flowIn .28s ease both; }
 
 @keyframes flowIn {
   from { opacity: 0; transform: translateY(6px); }

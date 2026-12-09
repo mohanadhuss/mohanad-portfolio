@@ -62,7 +62,7 @@
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -319,7 +319,7 @@
             </div>
           </div>
 
-          <div class="project-body">
+          <div class="project-body project-body--solo">
             <div class="project-main">
               <p data-i18n="taskora.desc">A responsive task management web app built with plain HTML, CSS and JavaScript, with a clean interface that supports dark and light mode.</p>
 
@@ -340,12 +340,50 @@
                 <a class="btn btn-ghost btn-sm" href="https://github.com/mohanadhuss/TASKORA" target="_blank" rel="noopener" data-i18n="taskora.repo">GitHub repository</a>
               </div>
             </div>
+          </div>
 
-            <div class="project-visual">
-              <figure class="shot">
-                <img src="assets/taskora-dark.png" alt="Taskora task manager — dark mode screenshot" loading="lazy">
-                <figcaption data-i18n="taskora.caption">Taskora interface — dark mode</figcaption>
-              </figure>
+          <div class="flow">
+            <div class="flow-head">
+              <h4 data-i18n="taskora.how">How it looks</h4>
+              <p data-i18n="taskora.howSub">Two themes, one task manager — tap a tab to preview it.</p>
+            </div>
+
+            <input class="flow-input" type="radio" name="taskora-flow" id="taskflow-1" checked>
+            <input class="flow-input" type="radio" name="taskora-flow" id="taskflow-2">
+
+            <div class="flow-nav flow-nav--2">
+              <label for="taskflow-1">
+                <span class="flow-num">01</span>
+                <span class="flow-tab" data-i18n="taskora.tab1">Dark mode</span>
+              </label>
+              <label for="taskflow-2">
+                <span class="flow-num">02</span>
+                <span class="flow-tab" data-i18n="taskora.tab2">Light mode</span>
+              </label>
+            </div>
+
+            <div class="flow-stage">
+              <div class="flow-pane">
+                <figure class="shot">
+                  <div class="flow-bar">
+                    <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="flow-title">Taskora — Task Manager</span>
+                  </div>
+                  <img src="assets/taskora-dark.png" alt="Taskora task manager — dark mode screenshot" loading="lazy">
+                </figure>
+                <p class="flow-desc" data-i18n="taskora.cap1">Taskora interface — dark mode</p>
+              </div>
+
+              <div class="flow-pane">
+                <figure class="shot">
+                  <div class="flow-bar">
+                    <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="flow-title">Taskora — Task Manager</span>
+                  </div>
+                  <img src="assets/taskora-light.png" alt="Taskora task manager — light mode screenshot" loading="lazy">
+                </figure>
+                <p class="flow-desc" data-i18n="taskora.cap2">Taskora interface — light mode</p>
+              </div>
             </div>
           </div>
         </article>
@@ -508,6 +546,6 @@
     <img src="" alt="">
   </div>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>
