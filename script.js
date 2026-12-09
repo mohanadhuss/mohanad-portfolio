@@ -35,7 +35,7 @@ const translations = {
     "projects.title": "Selected work",
 
     "npulse.status": "Completed — personal project",
-    "npulse.sub": "AI-Powered Citizen Report Intake & Triage",
+    "npulse.sub": "Municipal Infrastructure Reporting & Triage System",
     "npulse.desc": "A smart neighborhood issue-reporting platform built on n8n. Citizens submit reports (roads, water, electricity, waste, public safety) through a web form, an AI agent classifies each one using a RAG knowledge base, and the report is stored, tracked and routed to the responsible department.",
     "npulse.contrib": "My contribution",
     "npulse.c1": "Built the end-to-end intake workflow: form → validation → AI classification → tracking ID → Supabase, Google Sheets and confirmation email.",
@@ -153,7 +153,7 @@ const translations = {
     "projects.title": "أعمال مختارة",
 
     "npulse.status": "مكتمل — مشروع شخصي",
-    "npulse.sub": "استقبال وتصنيف بلاغات المواطنين بالذكاء الاصطناعي",
+    "npulse.sub": "نظام بلاغات البنية التحتية البلدية وتصنيفها",
     "npulse.desc": "منصة ذكية لبلاغات الأحياء مبنية على n8n. يرسل المواطن بلاغه (طرق، مياه، كهرباء، نفايات، أمن عام) عبر نموذج ويب، ويصنّفه وكيل ذكاء اصطناعي بالاعتماد على قاعدة معرفة RAG، ثم يُحفظ البلاغ ويُتابَع ويُوجّه إلى القسم المسؤول.",
     "npulse.contrib": "مساهمتي في المشروع",
     "npulse.c1": "بناء سير عمل الاستقبال من البداية للنهاية: النموذج ← التحقق ← التصنيف الذكي ← رقم التتبع ← Supabase وGoogle Sheets وإيميل التأكيد.",
