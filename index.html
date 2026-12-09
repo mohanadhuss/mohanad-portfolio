@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohanad Hussein — Frontend Developer &amp; AI Automation</title>
-  <meta name="description" content="Portfolio of Mohanad Hussein, Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <title>Mohanad Hussein — Junior Frontend Developer &amp; AI Automation</title>
+  <meta name="description" content="Portfolio of Mohanad Hussein, a junior frontend developer in Amman, Jordan. Responsive JavaScript interfaces and AI automation with n8n, OpenAI, Pinecone RAG and Supabase.">
   <meta name="author" content="Mohanad Hussein">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://mohanadhuss.github.io/mohanad-portfolio/">
   <meta name="theme-color" content="#14181b">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -16,20 +17,20 @@
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohanad Hussein — Portfolio">
-  <meta property="og:title" content="Mohanad Hussein — Frontend Developer &amp; AI Automation">
-  <meta property="og:description" content="Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <meta property="og:title" content="Mohanad Hussein — Junior Frontend Developer &amp; AI Automation">
+  <meta property="og:description" content="Junior frontend developer in Amman, Jordan. Responsive JavaScript interfaces and AI automation with n8n, OpenAI, Pinecone RAG and Supabase.">
   <meta property="og:url" content="https://mohanadhuss.github.io/mohanad-portfolio/">
   <meta property="og:image" content="https://mohanadhuss.github.io/mohanad-portfolio/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohanad Hussein — Frontend & AI Automation">
+  <meta property="og:image:alt" content="Mohanad Hussein — Junior Frontend Developer and AI Automation">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_JO">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mohanad Hussein — Frontend Developer &amp; AI Automation">
-  <meta name="twitter:description" content="Computer Science graduate building responsive front-end interfaces and AI workflow automation with n8n, OpenAI and Supabase.">
+  <meta name="twitter:title" content="Mohanad Hussein — Junior Frontend Developer &amp; AI Automation">
+  <meta name="twitter:description" content="Junior frontend developer in Amman, Jordan. Responsive JavaScript interfaces and AI automation with n8n, OpenAI, Pinecone RAG and Supabase.">
   <meta name="twitter:image" content="https://mohanadhuss.github.io/mohanad-portfolio/assets/og-image.png">
 
   <!-- Structured data -->
@@ -38,12 +39,13 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Mohanad Hussein",
-    "jobTitle": "Frontend Developer & AI Automation",
-    "email": "mailto:mohanadhuss03@gmail.com",
+    "jobTitle": "Junior Frontend Developer",
+    "description": "Junior frontend developer and AI automation builder based in Amman, Jordan.",
+    "email": "mohanadhuss03@gmail.com",
     "url": "https://mohanadhuss.github.io/mohanad-portfolio/",
     "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Al-Zarqa Private University" },
-    "knowsAbout": ["JavaScript", "HTML5", "CSS3", "n8n", "OpenAI", "RAG", "Pinecone", "Supabase"],
+    "knowsAbout": ["JavaScript", "HTML5", "CSS3", "n8n", "OpenAI", "Pinecone", "RAG", "Supabase", "JWT authentication"],
     "sameAs": ["https://github.com/mohanadhuss", "https://linkedin.com/in/mohanadhussein"]
   }
   </script>
@@ -51,20 +53,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/profile.jpg" fetchpriority="high">
 
-  <!-- Apply stored language before first paint to avoid a flash -->
+  <!-- Apply the stored language and enable reveal animations before first paint -->
   <script>
+    document.documentElement.classList.add("js");
     try {
-      if (localStorage.getItem('mh-lang') === 'ar') {
-        document.documentElement.lang = 'ar';
-        document.documentElement.dir = 'rtl';
+      if (localStorage.getItem("mh-lang") === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
       }
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- ======================= ICON SPRITE (inline SVG symbols) ======================= -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -95,14 +101,22 @@
       <path d="M12 20V4" />
       <path d="M6 10l6 -6l6 6" />
     </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6l-6 6" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1 -2 -2V4a2 2 0 0 1 2 -2h9a2 2 0 0 1 2 2v1" />
+    </symbol>
   </svg>
 
   <!-- ======================= HEADER ======================= -->
   <header class="header">
-    <nav class="nav container">
-      <a class="logo" href="#top">MH<span class="logo-dot">.</span></a>
+    <nav class="nav container" aria-label="Main navigation" data-i18n-aria-label="nav.aria">
+      <a class="logo" href="#top" aria-label="MH. Mohanad Hussein — back to top" data-i18n-aria-label="logo.aria">MH<span class="logo-dot">.</span></a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navMenu" data-i18n-aria-label="nav.menu">
         <span></span><span></span><span></span>
       </button>
 
@@ -114,45 +128,54 @@
           <li><a href="#education" data-i18n="nav.education">Education</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <a class="nav-cv" href="assets/Mohanad_Hussein_CV_Frontend.pdf?v=27" download="Mohanad_Hussein_CV_Frontend.pdf">
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span data-i18n="nav.cv">CV</span>
+        </a>
         <button class="lang-btn" id="langBtn" type="button">العربية</button>
       </div>
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
 
     <!-- ======================= HERO ======================= -->
-    <section class="hero section-dark">
+    <section class="hero" id="top" aria-labelledby="hero-name">
       <div class="container hero-grid">
         <div class="hero-text reveal">
-          <p class="badge" data-i18n="hero.available">Open to work — jobs &amp; freelance</p>
-          <h1 data-i18n="hero.name">Mohanad Hussein</h1>
-          <p class="hero-role" data-i18n="hero.title">Junior Front-End Developer | AI Automation &amp; n8n Workflows</p>
-          <p class="hero-bio" data-i18n="hero.bio">Junior front-end developer and AI automation builder. I built N-Pulse AI — an n8n, OpenAI and Pinecone platform that classifies and routes citizen reports — and Taskora, a responsive task manager built with plain JavaScript.</p>
+          <p class="badge" data-i18n="hero.available">Open to junior roles &amp; freelance</p>
+          <h1 id="hero-name" data-i18n="hero.name">Mohanad Hussein</h1>
+          <p class="hero-role" data-i18n="hero.title">Junior Frontend Developer · AI Automation &amp; n8n</p>
+          <p class="hero-bio" data-i18n="hero.bio">I build responsive web interfaces with JavaScript, HTML and CSS, and practical AI workflows with n8n, OpenAI and Supabase. My projects include Taskora, a task manager with full CRUD and Local Storage, and N-Pulse AI, a citizen-report triage system with RAG classification and JWT-protected updates.</p>
+
+          <ul class="hero-focus" aria-label="Focus areas" data-i18n-aria-label="hero.focusAria">
+            <li data-i18n="hero.focus1">Frontend interfaces</li>
+            <li data-i18n="hero.focus2">n8n workflows</li>
+            <li data-i18n="hero.focus3">RAG / OpenAI</li>
+            <li data-i18n="hero.focus4">Supabase</li>
+          </ul>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">
-              <svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg>
-              <span data-i18n="hero.ctaContact">Contact me</span>
+            <a class="btn btn-primary" href="#projects">
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              <span data-i18n="hero.ctaProjects">View projects</span>
             </a>
-            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV_Frontend.pdf?v=26" download="Mohanad_Hussein_CV_Frontend.pdf">
+            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV_Frontend.pdf?v=27" download="Mohanad_Hussein_CV_Frontend.pdf">
               <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
-              <span data-i18n="hero.ctaCVFrontend">CV — Frontend</span>
-            </a>
-            <a class="btn btn-ghost" href="assets/Mohanad_Hussein_CV_Automation.pdf?v=26" download="Mohanad_Hussein_CV_Automation.pdf">
-              <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
-              <span data-i18n="hero.ctaCVAutomation">CV — Automation</span>
+              <span data-i18n="hero.ctaCV">Download CV</span>
             </a>
           </div>
 
+          <p class="hero-meta" data-i18n="hero.meta">Amman, Jordan · Remote-friendly · Arabic / English</p>
+
           <ul class="hero-links">
             <li>
-              <a href="https://linkedin.com/in/mohanadhussein" target="_blank" rel="noopener">
+              <a href="https://linkedin.com/in/mohanadhussein" target="_blank" rel="noopener noreferrer">
                 <svg class="ic" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn
               </a>
             </li>
             <li>
-              <a href="https://github.com/mohanadhuss" target="_blank" rel="noopener">
+              <a href="https://github.com/mohanadhuss" target="_blank" rel="noopener noreferrer">
                 <svg class="ic" aria-hidden="true"><use href="#i-github"></use></svg>GitHub
               </a>
             </li>
@@ -166,7 +189,7 @@
 
         <div class="hero-visual reveal">
           <div class="avatar">
-            <img src="assets/profile.jpg" alt="Mohanad Hussein">
+            <img src="assets/profile.jpg" alt="Mohanad Hussein" width="1024" height="1536" decoding="async" fetchpriority="high">
           </div>
           <div class="avatar-ring" aria-hidden="true"></div>
         </div>
@@ -174,32 +197,45 @@
     </section>
 
     <!-- ======================= ABOUT ======================= -->
-    <section class="section section-dark section-glow" id="about">
+    <section class="section section-dark section-glow" id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="section-label reveal" data-i18n="about.label">About</p>
-        <h2 class="section-title reveal" data-i18n="about.title">Practical interfaces and automated workflows</h2>
+        <p class="section-label" data-i18n="about.label">About</p>
+        <h2 class="section-title" id="about-title" data-i18n="about.title">Frontend interfaces, practical automation</h2>
 
         <div class="about-grid">
-          <div class="about-text reveal">
-            <p data-i18n="about.p1">Computer Science graduate and junior front-end developer with hands-on AI automation experience. I build responsive interfaces with JavaScript, HTML and CSS, and end-to-end workflows with n8n, OpenAI and Pinecone RAG — including Taskora, a task manager with full CRUD, search and Local Storage, and the N-Pulse AI reporting portal with token-based authentication and role-based access.</p>
-            <p data-i18n="about.p2">Seeking a junior front-end or AI automation role where I can grow while shipping clean, user-focused products.</p>
+          <div class="about-text">
+            <p data-i18n="about.p1">I am a Computer Science graduate and junior frontend developer based in Amman. I build responsive interfaces with JavaScript, HTML and CSS, and I have hands-on experience building AI automation with n8n, OpenAI and Pinecone RAG.</p>
+            <p data-i18n="about.p2">My main projects are Taskora, a task manager with full CRUD, search, filtering and Local Storage, and N-Pulse AI, a citizen-report triage system with AI classification, a five-document RAG knowledge base, Supabase storage, and JWT-authenticated employee updates with department-level authorization.</p>
+            <p data-i18n="about.p3">I am looking for a junior frontend or AI automation role where I can keep learning and ship clean, useful work.</p>
           </div>
 
-          <aside class="about-meta reveal">
+          <aside class="about-meta" aria-label="Quick facts" data-i18n-aria-label="about.factsAria">
+            <div class="meta-item">
+              <h3 data-i18n="about.focusLabel">Focus</h3>
+              <p data-i18n="about.focusValue">Frontend development &amp; AI workflow automation</p>
+            </div>
             <div class="meta-item">
               <h3 data-i18n="about.basedLabel">Based in</h3>
-              <p>Amman, Jordan</p>
+              <p data-i18n="about.based">Amman, Jordan</p>
             </div>
             <div class="meta-item">
               <h3 data-i18n="about.langsTitle">Languages</h3>
               <p>
                 <span data-i18n="about.arabic">Arabic — Native</span><br>
-                <span data-i18n="about.english">English — Intermediate (Strong Written Communication)</span>
+                <span data-i18n="about.english">English — Intermediate (strong written communication)</span>
               </p>
             </div>
             <div class="meta-item">
-              <h3 data-i18n="about.statusTitle">Status</h3>
-              <p data-i18n="about.status">Available for junior roles &amp; freelance</p>
+              <h3 data-i18n="about.statusTitle">Availability</h3>
+              <p data-i18n="about.status">Junior roles &amp; freelance</p>
+            </div>
+            <div class="meta-item">
+              <h3 data-i18n="about.cvLabel">CVs</h3>
+              <p class="meta-links">
+                <a href="assets/Mohanad_Hussein_CV_Frontend.pdf?v=27" download="Mohanad_Hussein_CV_Frontend.pdf" data-i18n="about.cvFrontend">Frontend CV</a>
+                <span aria-hidden="true">·</span>
+                <a href="assets/Mohanad_Hussein_CV_Automation.pdf?v=27" download="Mohanad_Hussein_CV_Automation.pdf" data-i18n="about.cvAutomation">Automation CV</a>
+              </p>
             </div>
           </aside>
         </div>
@@ -207,50 +243,65 @@
     </section>
 
     <!-- ======================= PROJECTS ======================= -->
-    <section class="section section-dark" id="projects">
+    <section class="section section-dark" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <p class="section-label reveal" data-i18n="projects.label">Projects</p>
-        <h2 class="section-title reveal" data-i18n="projects.title">Selected work</h2>
+        <p class="section-label" data-i18n="projects.label">Projects</p>
+        <h2 class="section-title" id="projects-title" data-i18n="projects.title">Selected projects</h2>
+        <p class="section-intro" data-i18n="projects.intro">Two personal projects that show frontend implementation and AI workflow design. Both are open source.</p>
 
         <!-- N-Pulse AI -->
-        <article class="project reveal">
+        <article class="project" aria-labelledby="npulse-title">
           <div class="project-head">
             <div>
-              <span class="status-pill status-pill--done" data-i18n="npulse.status">Completed — personal project</span>
-              <h3>N-Pulse AI <span class="project-year">2026</span></h3>
-              <p class="project-sub" data-i18n="npulse.sub">Municipal Infrastructure Reporting &amp; Triage System</p>
+              <span class="status-pill status-pill--done" data-i18n="npulse.status">Personal project · 2026</span>
+              <h3 id="npulse-title">N-Pulse AI</h3>
+              <p class="project-sub" data-i18n="npulse.sub">AI citizen-report intake &amp; triage system</p>
             </div>
           </div>
 
-          <div class="project-body project-body--solo">
-            <div class="project-main">
-              <p data-i18n="npulse.desc">A smart neighborhood issue-reporting platform built on n8n. Citizens submit reports (roads, water, electricity, waste, public safety) through a web form, an AI agent classifies each one using a RAG knowledge base, and the report is stored, tracked and routed to the responsible department.</p>
-
-              <h4 data-i18n="npulse.contrib">My contribution</h4>
-              <ul class="check-list">
-                <li data-i18n="npulse.c1">Built the end-to-end intake workflow: form → validation → AI classification → tracking ID → Supabase, Google Sheets and confirmation email.</li>
-                <li data-i18n="npulse.c2">Designed a five-document RAG knowledge base and a separate ingestion workflow that embeds and indexes it into Pinecone.</li>
-                <li data-i18n="npulse.c3">Implemented an AI agent (OpenAI + Pinecone) that assigns department, priority and category from free-text reports.</li>
-                <li data-i18n="npulse.c4">Built a secure SCRM webhook protected by Supabase JWT, with department authorization and proper 400/401/403/404 responses.</li>
-                <li data-i18n="npulse.c5">Added employee notifications with formatted RTL emails, Supabase Storage image uploads and a Google Sheets backup.</li>
-              </ul>
-
-              <p class="project-note" data-i18n="npulse.note">Open source: every n8n workflow, the RAG knowledge base and a full setup guide are published on GitHub.</p>
-
-              <ul class="tags">
-                <li>n8n</li><li>OpenAI</li><li>Pinecone (RAG)</li><li>Supabase</li><li>Google Sheets</li><li>Gmail</li><li>JavaScript</li>
-              </ul>
-
-              <div class="project-links">
-                <a class="btn btn-primary btn-sm" href="https://github.com/mohanadhuss/n-pulse-ai" target="_blank" rel="noopener" data-i18n="npulse.repo">GitHub repository</a>
-              </div>
-            </div>
+          <div class="project-block">
+            <h4 data-i18n="npulse.problemLabel">The problem</h4>
+            <p data-i18n="npulse.problem">Citizen reports arrive as free text through different channels, so staff have to read, classify, prioritize and route each one manually.</p>
           </div>
 
-          <div class="flow">
+          <div class="project-block">
+            <h4 data-i18n="npulse.solutionLabel">The solution</h4>
+            <p data-i18n="npulse.solution">An n8n-based intake and triage pipeline. A public form captures the report, an OpenAI agent grounded in a five-document Pinecone knowledge base suggests the department, priority and category, and the report is stored, tracked and sent to the responsible employee.</p>
+          </div>
+
+          <div class="project-block">
+            <h4 data-i18n="npulse.featuresLabel">Key features</h4>
+            <ul class="check-list">
+              <li data-i18n="npulse.f1">Public n8n form for citizen details, issue type, location and an optional photo.</li>
+              <li data-i18n="npulse.f2">AI agent using OpenAI and Pinecone RAG to suggest department, priority and category from free text.</li>
+              <li data-i18n="npulse.f3">Unique tracking ID, Supabase record and Google Sheets backup.</li>
+              <li data-i18n="npulse.f4">Arabic RTL confirmation email to the citizen and an instant alert to the assigned employee.</li>
+              <li data-i18n="npulse.f5">JWT-verified employee update webhook with department-level authorization and 400/401/403/404 responses.</li>
+              <li data-i18n="npulse.f6">Separate knowledge-ingestion workflow that embeds and indexes five guidance documents into Pinecone.</li>
+            </ul>
+          </div>
+
+          <div class="project-block">
+            <h4 data-i18n="npulse.roleLabel">My contribution</h4>
+            <p data-i18n="npulse.role">I designed and built the workflows, validation logic, RAG knowledge base, Supabase storage, Google Sheets backup, Gmail notifications and the authenticated update API as a personal project.</p>
+          </div>
+
+          <ul class="tags" aria-label="Technologies used" data-i18n-aria-label="projects.techAria">
+            <li>n8n</li><li>OpenAI</li><li>Pinecone (RAG)</li><li>Supabase</li><li>Google Sheets</li><li>Gmail</li><li>JavaScript</li><li>JWT</li>
+          </ul>
+
+          <p class="project-note" data-i18n="npulse.note">Open source: all four n8n workflows, the five knowledge-base documents and a setup guide are in the repository.</p>
+
+          <div class="project-links">
+            <a class="btn btn-primary btn-sm" href="https://github.com/mohanadhuss/n-pulse-ai" target="_blank" rel="noopener noreferrer" data-i18n="npulse.repo">GitHub repository</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/mohanadhuss/n-pulse-ai/tree/main/workflows" target="_blank" rel="noopener noreferrer" data-i18n="npulse.workflows">View workflows</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/mohanadhuss/n-pulse-ai/tree/main/knowledge-base" target="_blank" rel="noopener noreferrer" data-i18n="npulse.kb">Knowledge base</a>
+          </div>
+
+          <div class="flow" role="group" aria-labelledby="npulse-how">
             <div class="flow-head">
-              <h4 data-i18n="npulse.how">How it works</h4>
-              <p data-i18n="npulse.howSub">Three n8n workflows behind the platform — tap a step to preview it.</p>
+              <h4 id="npulse-how" data-i18n="npulse.how">Runtime workflows</h4>
+              <p data-i18n="npulse.howSub">Three runtime workflows behind the platform — plus a separate knowledge-ingestion workflow. Select a step to preview it.</p>
             </div>
 
             <input class="flow-input" type="radio" name="npulse-flow" id="npflow-1" checked>
@@ -279,7 +330,7 @@
                     <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="flow-title">n8n · Citizen Report Intake</span>
                   </div>
-                  <img src="assets/npulse-1.png" alt="N-Pulse AI citizen report intake workflow" loading="lazy">
+                  <img src="assets/npulse-1.png" alt="N-Pulse AI citizen report intake workflow" width="918" height="382" loading="lazy" decoding="async">
                 </figure>
                 <p class="flow-desc" data-i18n="npulse.cap1">Citizens submit a report, the AI classifies it with the RAG knowledge base, then it is stored and a confirmation is sent.</p>
               </div>
@@ -290,7 +341,7 @@
                     <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="flow-title">n8n · Employee Report Update API</span>
                   </div>
-                  <img src="assets/npulse-2.png" alt="N-Pulse AI employee report update API" loading="lazy">
+                  <img src="assets/npulse-2.png" alt="N-Pulse AI employee report update API" width="941" height="351" loading="lazy" decoding="async">
                 </figure>
                 <p class="flow-desc" data-i18n="npulse.cap2">The employee's identity and department are verified, the report is updated, the citizen is notified and a backup is saved.</p>
               </div>
@@ -301,7 +352,7 @@
                     <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="flow-title">n8n · New Report Alert</span>
                   </div>
-                  <img src="assets/npulse-3.png" alt="N-Pulse AI new report employee notification" loading="lazy">
+                  <img src="assets/npulse-3.png" alt="N-Pulse AI new report employee notification" width="605" height="361" loading="lazy" decoding="async">
                 </figure>
                 <p class="flow-desc" data-i18n="npulse.cap3">A new report triggers a lookup for the responsible employee and sends an instant email alert with the report details.</p>
               </div>
@@ -310,42 +361,56 @@
         </article>
 
         <!-- Taskora -->
-        <article class="project reveal">
+        <article class="project" aria-labelledby="taskora-title">
           <div class="project-head">
             <div>
-              <span class="status-pill status-pill--done" data-i18n="taskora.status">Completed — personal project</span>
-              <h3>Taskora <span class="project-year">2025</span></h3>
-              <p class="project-sub" data-i18n="taskora.sub">Task Management Web Application</p>
+              <span class="status-pill status-pill--done" data-i18n="taskora.status">Personal project · 2026</span>
+              <h3 id="taskora-title">Taskora</h3>
+              <p class="project-sub" data-i18n="taskora.sub">Task management web application</p>
             </div>
           </div>
 
-          <div class="project-body project-body--solo">
-            <div class="project-main">
-              <p data-i18n="taskora.desc">A responsive task management web app built with plain HTML, CSS and JavaScript, with a clean interface that supports dark and light mode.</p>
-
-              <h4 data-i18n="taskora.features">Features</h4>
-              <ul class="check-list">
-                <li data-i18n="taskora.c1">Full CRUD functionality: create, read, update and delete tasks.</li>
-                <li data-i18n="taskora.c2">Real-time search and a filtering system for easy task navigation.</li>
-                <li data-i18n="taskora.c3">Data persistence with Local Storage, kept after closing the browser.</li>
-                <li data-i18n="taskora.c4">Interactive UI behaviour through DOM manipulation and event-driven JavaScript.</li>
-              </ul>
-
-              <ul class="tags">
-                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>DOM</li><li>Local Storage</li>
-              </ul>
-
-              <div class="project-links">
-                <a class="btn btn-primary btn-sm" href="https://mohanadhuss.github.io/TASKORA" target="_blank" rel="noopener" data-i18n="taskora.demo">Live demo</a>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/mohanadhuss/TASKORA" target="_blank" rel="noopener" data-i18n="taskora.repo">GitHub repository</a>
-              </div>
-            </div>
+          <div class="project-block">
+            <h4 data-i18n="taskora.problemLabel">The problem</h4>
+            <p data-i18n="taskora.problem">Simple task lists are easy to start but hard to keep organized without search, filtering and persistence.</p>
           </div>
 
-          <div class="flow">
+          <div class="project-block">
+            <h4 data-i18n="taskora.solutionLabel">The solution</h4>
+            <p data-i18n="taskora.solution">A single-page task manager built with vanilla JavaScript. Tasks are created, edited, completed and deleted in the browser, saved to Local Storage, and filtered or searched without a page reload.</p>
+          </div>
+
+          <div class="project-block">
+            <h4 data-i18n="taskora.featuresLabel">Key features</h4>
+            <ul class="check-list">
+              <li data-i18n="taskora.f1">Create, edit, complete and delete tasks.</li>
+              <li data-i18n="taskora.f2">Search tasks as you type.</li>
+              <li data-i18n="taskora.f3">Filter by All, Completed or Pending.</li>
+              <li data-i18n="taskora.f4">Persist tasks in Local Storage between browser sessions.</li>
+              <li data-i18n="taskora.f5">Switch between dark and light themes; the choice is saved.</li>
+              <li data-i18n="taskora.f6">Live totals for total, completed and pending tasks.</li>
+              <li data-i18n="taskora.f7">Responsive layout with a mobile breakpoint at 480px.</li>
+            </ul>
+          </div>
+
+          <div class="project-block">
+            <h4 data-i18n="taskora.roleLabel">My contribution</h4>
+            <p data-i18n="taskora.role">I built the interface and all application logic: DOM rendering, CRUD actions, search, filters, Local Storage persistence and the saved theme toggle.</p>
+          </div>
+
+          <ul class="tags" aria-label="Technologies used" data-i18n-aria-label="projects.techAria">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>DOM</li><li>Local Storage</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="btn btn-primary btn-sm" href="https://mohanadhuss.github.io/TASKORA/" target="_blank" rel="noopener noreferrer" data-i18n="taskora.demo">Live demo</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/mohanadhuss/TASKORA" target="_blank" rel="noopener noreferrer" data-i18n="taskora.repo">GitHub repository</a>
+          </div>
+
+          <div class="flow" role="group" aria-labelledby="taskora-how">
             <div class="flow-head">
-              <h4 data-i18n="taskora.how">How it looks</h4>
-              <p data-i18n="taskora.howSub">Two themes, one task manager — tap a tab to preview it.</p>
+              <h4 id="taskora-how" data-i18n="taskora.how">How it looks</h4>
+              <p data-i18n="taskora.howSub">Two themes, one task manager — select a tab to preview it.</p>
             </div>
 
             <input class="flow-input" type="radio" name="taskora-flow" id="taskflow-1" checked>
@@ -369,7 +434,7 @@
                     <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="flow-title">Taskora — Task Manager</span>
                   </div>
-                  <img src="assets/taskora-dark.png" alt="Taskora task manager — dark mode screenshot" loading="lazy">
+                  <img src="assets/taskora-dark.png" alt="Taskora task manager in dark mode" width="1366" height="625" loading="lazy" decoding="async">
                 </figure>
                 <p class="flow-desc" data-i18n="taskora.cap1">Taskora interface — dark mode</p>
               </div>
@@ -380,7 +445,7 @@
                     <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="flow-title">Taskora — Task Manager</span>
                   </div>
-                  <img src="assets/taskora-light.png" alt="Taskora task manager — light mode screenshot" loading="lazy">
+                  <img src="assets/taskora-light.png" alt="Taskora task manager in light mode" width="1366" height="619" loading="lazy" decoding="async">
                 </figure>
                 <p class="flow-desc" data-i18n="taskora.cap2">Taskora interface — light mode</p>
               </div>
@@ -391,110 +456,95 @@
     </section>
 
     <!-- ======================= SKILLS ======================= -->
-    <section class="section section-dark section-glow" id="skills">
+    <section class="section section-dark section-glow" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <p class="section-label reveal" data-i18n="skills.label">Skills</p>
-        <h2 class="section-title reveal" data-i18n="skills.title">My skills at their current levels</h2>
+        <p class="section-label" data-i18n="skills.label">Skills</p>
+        <h2 class="section-title" id="skills-title" data-i18n="skills.title">Skills, grouped by how I use them</h2>
+        <p class="section-intro" data-i18n="skills.intro">Only tools and concepts I have used in the projects above. No percentages or self-assigned levels.</p>
 
-        <div class="marquee reveal">
-          <div class="marquee-track">
-            <div class="marquee-item">
-              <img src="assets/icons/html5.svg" alt="" loading="lazy">
-              <span class="name">HTML5</span>
-              <span class="level level--mid" data-i18n="level.intermediate">Intermediate</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/css3.svg" alt="" loading="lazy">
-              <span class="name">CSS3</span>
-              <span class="level level--mid" data-i18n="level.intermediate">Intermediate</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/javascript.svg" alt="" loading="lazy">
-              <span class="name" data-i18n="skill.js">JavaScript (ES6+)</span>
-              <span class="level level--low" data-i18n="level.basic">Basic</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/git.svg" alt="" loading="lazy">
-              <span class="name">Git</span>
-              <span class="level level--low" data-i18n="level.basic">Basic</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/github.svg" alt="" loading="lazy">
-              <span class="name">GitHub</span>
-              <span class="level level--low" data-i18n="level.basic">Basic</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/vscode.svg" alt="" loading="lazy">
-              <span class="name">VS Code</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/chrome.svg" alt="" loading="lazy">
-              <span class="name">Chrome DevTools</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/n8n.svg" alt="" loading="lazy">
-              <span class="name">n8n</span>
-              <span class="level level--high" data-i18n="level.strong">Strong</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/openai.svg" alt="" loading="lazy">
-              <span class="name">OpenAI</span>
-              <span class="level level--high" data-i18n="level.strong">Strong</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/supabase.svg" alt="" loading="lazy">
-              <span class="name">Supabase</span>
-              <span class="level level--mid" data-i18n="level.intermediate">Intermediate</span>
-            </div>
-            <div class="marquee-item">
-              <img src="assets/icons/googlesheets.svg" alt="" loading="lazy">
-              <span class="name">Google Sheets</span>
-              <span class="level level--high" data-i18n="level.strong">Strong</span>
-            </div>
-          </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3 data-i18n="skills.frontend">Frontend Development</h3>
+            <ul class="skill-list">
+              <li data-i18n="skill.responsive">Responsive Web Design</li>
+              <li data-i18n="skill.dom">DOM Manipulation</li>
+              <li data-i18n="skill.semantic">Semantic HTML</li>
+              <li data-i18n="skill.theming">Theme switching</li>
+              <li data-i18n="skill.crudUi">CRUD interfaces</li>
+              <li data-i18n="skill.storage">Local Storage</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 data-i18n="skills.languages">Programming Languages</h3>
+            <ul class="skill-list">
+              <li><img src="assets/icons/javascript.svg" alt="" width="16" height="16" loading="lazy" decoding="async">JavaScript (ES6+)</li>
+              <li><img src="assets/icons/html5.svg" alt="" width="16" height="16" loading="lazy" decoding="async">HTML5</li>
+              <li><img src="assets/icons/css3.svg" alt="" width="16" height="16" loading="lazy" decoding="async">CSS3</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 data-i18n="skills.ai">AI &amp; Automation</h3>
+            <ul class="skill-list">
+              <li><img src="assets/icons/n8n.svg" alt="" width="16" height="16" loading="lazy" decoding="async">n8n</li>
+              <li><img src="assets/icons/openai.svg" alt="" width="16" height="16" loading="lazy" decoding="async">OpenAI</li>
+              <li data-i18n="skill.agents">AI agents</li>
+              <li data-i18n="skill.rag">Pinecone (RAG)</li>
+              <li data-i18n="skill.prompts">Prompt / system message design</li>
+              <li data-i18n="skill.webhooks">Webhooks &amp; JSON</li>
+              <li data-i18n="skill.orchestration">Workflow orchestration</li>
+              <li data-i18n="skill.gmail">Gmail integration</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 data-i18n="skills.backend">Backend &amp; Databases</h3>
+            <ul class="skill-list">
+              <li><img src="assets/icons/supabase.svg" alt="" width="16" height="16" loading="lazy" decoding="async"><span data-i18n="skill.supabase">Supabase (database, auth, storage)</span></li>
+              <li><img src="assets/icons/googlesheets.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Google Sheets</li>
+              <li data-i18n="skill.apis">REST / HTTP APIs</li>
+              <li data-i18n="skill.jwt">JWT authentication</li>
+              <li data-i18n="skill.deptAuth">Department-level authorization</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 data-i18n="skills.tools">Development Tools</h3>
+            <ul class="skill-list">
+              <li><img src="assets/icons/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Git</li>
+              <li><img src="assets/icons/github.svg" alt="" width="16" height="16" loading="lazy" decoding="async">GitHub</li>
+              <li>GitHub Pages</li>
+              <li><img src="assets/icons/vscode.svg" alt="" width="16" height="16" loading="lazy" decoding="async">VS Code</li>
+              <li><img src="assets/icons/chrome.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Chrome DevTools</li>
+            </ul>
+          </article>
         </div>
 
-        <div class="skills-extra reveal">
-          <span class="skills-extra-label" data-i18n="skills.alsoLabel">Also working with:</span>
-          <ul class="tags">
-            <li data-i18n="skill.responsive">Responsive Web Design</li>
-            <li data-i18n="skill.dom">DOM Manipulation</li>
-            <li data-i18n="skill.storage">Local Storage</li>
-            <li data-i18n="skill.crud">CRUD Operations</li>
-            <li data-i18n="skill.agents">AI Agents</li>
-            <li data-i18n="skill.rag">Pinecone (RAG)</li>
-            <li data-i18n="skill.prompts">System Prompts</li>
-            <li data-i18n="skill.webhooks">Webhooks &amp; JSON</li>
-            <li data-i18n="skill.jwt">JWT / Token-Based Auth &amp; RBAC</li>
-            <li data-i18n="skill.gmail">Gmail API</li>
-            <li data-i18n="skill.memory">Conversation Memory &amp; Debugging</li>
-          </ul>
-        </div>
-
-        <p class="skills-note reveal" data-i18n="skills.note">Levels reflect my current hands-on experience — not future goals.</p>
+        <p class="skills-note" data-i18n="skills.note">No skill bars or proficiency percentages — just the stack I have actually used.</p>
       </div>
     </section>
 
     <!-- ======================= EDUCATION ======================= -->
-    <section class="section section-dark" id="education">
+    <section class="section section-dark" id="education" aria-labelledby="education-title">
       <div class="container">
-        <p class="section-label reveal" data-i18n="edu.label">Education</p>
-        <h2 class="section-title reveal" data-i18n="edu.title">Education &amp; certifications</h2>
+        <p class="section-label" data-i18n="edu.label">Education</p>
+        <h2 class="section-title" id="education-title" data-i18n="edu.title">Education &amp; certifications</h2>
 
         <div class="edu-grid">
-          <div class="edu-card reveal">
+          <div class="edu-card">
             <span class="edu-date" data-i18n="edu.period">Oct 2021 – Sep 2025</span>
             <h3 data-i18n="edu.degree">Bachelor of Computer Science</h3>
             <p data-i18n="edu.university">Al-Zarqa Private University — Zarqa, Jordan</p>
           </div>
 
-          <div class="certs reveal">
+          <div class="certs">
             <h3 data-i18n="edu.certsLabel">Certifications</h3>
             <ul class="cert-list">
-              <li><span class="cert-dot"></span><span data-i18n="cert.apex">AI Agent — Apex Company | 2026</span></li>
-              <li><span class="cert-dot"></span><span data-i18n="cert.robotna">Automation &amp; AI Agents — Robotna | 2026</span></li>
-              <li><span class="cert-dot"></span><span data-i18n="cert.fcc">JavaScript Algorithms and Data Structures — freeCodeCamp | 2025</span></li>
-              <li><span class="cert-dot"></span><span data-i18n="cert.htux">Front-End Web Development — HTUx (Numo) | 2025</span></li>
+              <li><span class="cert-dot" aria-hidden="true"></span><span data-i18n="cert.apex">AI Agent — Apex Company | 2026</span></li>
+              <li><span class="cert-dot" aria-hidden="true"></span><span data-i18n="cert.robotna">Automation &amp; AI Agents — Robotna | 2026</span></li>
+              <li><span class="cert-dot" aria-hidden="true"></span><span data-i18n="cert.fcc">JavaScript Algorithms and Data Structures — freeCodeCamp | 2025</span></li>
+              <li><span class="cert-dot" aria-hidden="true"></span><span data-i18n="cert.htux">Front-End Web Development — HTUx (Numo) | 2025</span></li>
             </ul>
           </div>
         </div>
@@ -502,25 +552,55 @@
     </section>
 
     <!-- ======================= CONTACT ======================= -->
-    <section class="section section-dark section-glow" id="contact">
+    <section class="section section-dark section-glow" id="contact" aria-labelledby="contact-title">
       <div class="container contact-inner">
-        <p class="section-label reveal" data-i18n="contact.label">Contact</p>
-        <h2 class="section-title reveal" data-i18n="contact.title">Get in touch</h2>
-        <p class="contact-text reveal" data-i18n="contact.text">I am available for junior developer roles and freelance work — in Jordan or remotely. Feel free to reach out.</p>
+        <p class="section-label" data-i18n="contact.label">Contact</p>
+        <h2 class="section-title" id="contact-title" data-i18n="contact.title">Let's talk</h2>
+        <p class="contact-text" data-i18n="contact.text">I am based in Amman, Jordan and open to junior frontend, web development, AI automation and n8n roles — on-site or remote.</p>
 
-        <div class="contact-actions reveal">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-i18n="contact.emailLabel">Email</h3>
+            <p class="contact-value"><a href="mailto:mohanadhuss03@gmail.com">mohanadhuss03@gmail.com</a></p>
+            <button class="copy-btn" id="copyEmail" type="button" data-email="mohanadhuss03@gmail.com">
+              <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span data-i18n="contact.copyEmail">Copy email</span>
+            </button>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-card">
+            <h3 data-i18n="contact.locationLabel">Location</h3>
+            <p class="contact-value" data-i18n="contact.location">Amman, Jordan (UTC+3)</p>
+          </div>
+
+          <div class="contact-card">
+            <h3 data-i18n="contact.availabilityLabel">Availability</h3>
+            <p class="contact-value" data-i18n="contact.availability">Junior roles &amp; freelance</p>
+          </div>
+        </div>
+
+        <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:mohanadhuss03@gmail.com">
             <svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg>
-            <span data-i18n="contact.emailBtn">Send an email</span>
+            <span data-i18n="contact.emailBtn">Send email</span>
           </a>
-          <a class="btn btn-outline" href="https://linkedin.com/in/mohanadhussein" target="_blank" rel="noopener">
+          <a class="btn btn-ghost" href="https://linkedin.com/in/mohanadhussein" target="_blank" rel="noopener noreferrer">
             <svg class="ic" aria-hidden="true"><use href="#i-linkedin"></use></svg>
-            <span data-i18n="contact.linkedinBtn">View LinkedIn</span>
+            <span data-i18n="contact.linkedinBtn">LinkedIn</span>
           </a>
-          <a class="btn btn-outline" href="https://github.com/mohanadhuss" target="_blank" rel="noopener">
-            <svg class="ic" aria-hidden="true"><use href="#i-github"></use></svg>GitHub
+          <a class="btn btn-ghost" href="https://github.com/mohanadhuss" target="_blank" rel="noopener noreferrer">
+            <svg class="ic" aria-hidden="true"><use href="#i-github"></use></svg>
+            <span data-i18n="contact.githubBtn">GitHub</span>
           </a>
         </div>
+
+        <p class="contact-cvs">
+          <span data-i18n="contact.cvLabel">CVs</span>
+          <a href="assets/Mohanad_Hussein_CV_Frontend.pdf?v=27" download="Mohanad_Hussein_CV_Frontend.pdf" data-i18n="contact.cvFrontend">Frontend CV (PDF)</a>
+          <span aria-hidden="true">·</span>
+          <a href="assets/Mohanad_Hussein_CV_Automation.pdf?v=27" download="Mohanad_Hussein_CV_Automation.pdf" data-i18n="contact.cvAutomation">Automation CV (PDF)</a>
+        </p>
       </div>
     </section>
 
@@ -529,7 +609,13 @@
   <!-- ======================= FOOTER ======================= -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-i18n="hero.name">Mohanad Hussein</span></p>
+      <p>© <span id="year">2026</span> Mohanad Hussein</p>
+      <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer.navAria">
+        <a href="https://github.com/mohanadhuss" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/mohanadhussein" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mohanadhuss03@gmail.com" data-i18n="link.email">Email</a>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
+      </nav>
     </div>
   </footer>
 
@@ -539,13 +625,17 @@
   </button>
 
   <!-- ======================= LIGHTBOX (click a screenshot to enlarge) ======================= -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.aria">
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview" data-i18n-aria-label="lightbox.aria">
     <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close" data-i18n-aria-label="lightbox.close">
       <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
     </button>
-    <img src="" alt="">
+    <img alt="">
   </div>
 
-  <script src="script.js?v=28"></script>
+  <noscript>
+    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+
+  <script src="script.js?v=31"></script>
 </body>
 </html>

@@ -1,67 +1,86 @@
 # Mohanad Hussein — Portfolio
 
-Personal portfolio website built with **plain HTML, CSS and JavaScript** — no frameworks, no build step.
+Personal portfolio for a junior frontend developer / AI automation profile, built with **plain HTML, CSS and JavaScript** — no frameworks, no build step.
+
+Live: https://mohanadhuss.github.io/mohanad-portfolio/
 
 ## Structure
 
 ```
 mohanad-portfolio/
-├── index.html      # Site structure & content (EN default)
+├── index.html      # Structure & content (EN default)
 ├── styles.css      # Design, responsive layout, RTL support
-├── script.js       # Language toggle (EN/AR), mobile nav, scroll effects
-├── assets/         # CV & images (photo, screenshots)
+├── script.js       # EN/AR toggle, nav, scroll-spy, lightbox, reveal, copy email
+├── assets/         # CVs, screenshots, icons, profile photo, OG image
 └── README.md
 ```
 
 ## Run locally
 
-Just open `index.html` in a browser — no server required.
+Open `index.html` in a browser — no server required. A local static server also works:
 
-## Edit content
+```bash
+python -m http.server 8000
+```
 
-- All visible text lives in `index.html` via `data-i18n="key"` attributes.
-- The English and Arabic strings for each key live in `script.js` inside `translations.en` and `translations.ar`.
-- To change any sentence: update it in **both** language objects (search for the same key).
-- Skill levels are set inline in `index.html` (e.g. `style="--level:60%"`) with a matching label (`Basic / Intermediate / Strong`).
+## Content model
 
-## Add your photo
+- All visible text lives in `index.html` with `data-i18n="key"` (text) or `data-i18n-aria-label="key"` (accessible names).
+- English and Arabic strings live in `script.js` inside `translations.en` and `translations.ar`.
+- To change a sentence, update the **same key in both** language objects.
+- Jobs, project capabilities and technologies are described only where they exist in the linked repositories. Do not add skills, metrics or achievements that cannot be shown.
+- Skills are grouped into five cards (Programming Languages, Frontend Development, AI & Automation, Backend & Databases, Development Tools). There are no percentage bars or self-assigned levels by design.
 
-1. Put the image in `assets/profile.jpg`.
-2. In `index.html`, inside `<div class="avatar">`, replace the `<span>MH</span>` placeholder with:
-   ```html
-   <img src="assets/profile.jpg" alt="Mohanad Hussein">
-   ```
+## Sections
 
-## Add project screenshots
+| Section | Purpose |
+|---|---|
+| Hero | Name, role, short bio, focus areas, primary CTAs (projects + CV), social links |
+| About | Background, project summary, location, languages, availability, both CVs |
+| Projects | N-Pulse AI and Taskora as problem → solution → features → contribution → tech → links |
+| Skills | Scannable, categorized stack used in the two projects |
+| Education | Degree and certifications |
+| Contact | Email with copy button, location, availability, social links, CVs |
 
-- N-Pulse AI diagrams live in `assets/npulse-1.png` … `npulse-3.png` and are shown through the `.flow` viewer (CSS-only tabs) inside the N-Pulse project block.
-- To swap an image, keep the same file name or update the `<img src>` inside the matching `.flow-pane`.
-- **Before uploading:** hide names, phone numbers, emails, API keys, tokens and project URLs.
+## Project media
+
+- Workflow screenshots for N-Pulse AI: `assets/npulse-1.png` … `npulse-3.png`, shown in the `.flow` tab viewer.
+- Taskora screenshots: `assets/taskora-dark.png`, `assets/taskora-light.png`.
+- Every screenshot opens in a keyboard-accessible lightbox (Enter/Space, Escape, focus returns to the image).
+- **Before uploading:** hide names, phone numbers, emails, API keys, tokens and live project URLs.
 
 ## CV files
 
-Two ATS-friendly CV variants live in `assets/` (DOCX + PDF, generated from the same content):
+Two ATS-friendly CV variants live in `assets/` (DOCX + PDF from the same content):
 
 | Variant | Files | Linked from |
 |---|---|---|
-| Junior Frontend Developer | `Mohanad_Hussein_CV_Frontend.docx` / `.pdf` | Hero button “CV — Frontend” |
-| AI Automation / n8n | `Mohanad_Hussein_CV_Automation.docx` / `.pdf` | Hero button “CV — Automation” |
+| Junior Frontend Developer | `Mohanad_Hussein_CV_Frontend.docx` / `.pdf` | Nav, hero, About, Contact |
+| AI Automation / n8n | `Mohanad_Hussein_CV_Automation.docx` / `.pdf` | About, Contact |
 
-Keep the same file names when updating so the buttons keep working. Both CVs are single-column, use standard headings and contain no tables, images or text boxes (ATS-safe).
+Keep the file names when updating so links keep working. The PDFs are the files visitors download; regenerate them whenever the DOCX content changes (currently needs Word or LibreOffice).
+
+## Accessibility & behavior
+
+- Skip link to `#main`, visible focus styles, `prefers-reduced-motion` support.
+- Mobile menu closes on Escape, outside click, link click, or resize to desktop; `aria-expanded` and `aria-controls` are wired.
+- Sticky header offset handled with `scroll-padding-top` and `scroll-margin-top`.
+- Lightbox traps Tab on its close button and restores focus on close.
+- Scroll-spy marks the current section with `aria-current="location"`.
+- Copy-email button has a fallback for browsers without the Clipboard API and announces the result via `role="status"`.
 
 ## Publish on GitHub Pages
 
-1. Create a new repository (e.g. `mohanad-portfolio`) on github.com/mohanadhuss.
-2. Upload all files from this folder and commit.
-3. Repository **Settings → Pages → Source: Deploy from a branch → main / (root)** → Save.
-4. The site will be live at `https://mohanadhuss.github.io/mohanad-portfolio/`.
+1. Push to the `main` branch of `mohanadhuss/mohanad-portfolio`.
+2. Repository **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+3. Site: `https://mohanadhuss.github.io/mohanad-portfolio/`.
 
 ## Checklist before publishing
 
-- [ ] Taskora repository URL is correct (`github.com/mohanadhuss/TASKORA` — verify it opens).
-- [ ] University name matches your official documents: *Al-Zarqa Private University*.
-- [ ] Personal photo added (replace MH placeholder).
-- [ ] N-Pulse AI screenshots sanitized (no citizen data, no keys, no live URLs).
-- [ ] Both CVs updated (content + PDF export) and links verified.
-- [ ] Open Graph image (`assets/og-image.png`) matches the current headline.
-- [ ] Proofread both English and Arabic versions (toggle the language button).
+- [ ] LinkedIn URL (`linkedin.com/in/mohanadhussein`) opens the correct profile — replace if it changes.
+- [ ] Taskora URL is correct (`github.com/mohanadhuss/TASKORA`) and the live demo loads.
+- [ ] N-Pulse AI screenshots are sanitized (no citizen data, no keys, no live URLs).
+- [ ] Both CVs are up to date and the PDFs match the DOCX wording.
+- [ ] `assets/og-image.png` matches the current headline.
+- [ ] Proofread both English and Arabic (toggle the language button, check RTL layout).
+- [ ] Test at ~360px, ~768px and desktop widths; check keyboard tab order and the lightbox.

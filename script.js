@@ -1,52 +1,83 @@
 /* ============================================================
    Mohanad Hussein — Portfolio
-   Language toggle (EN / AR + RTL), mobile nav, scroll reveal
+   Language toggle (EN / AR + RTL), navigation, lightbox, reveal
    ============================================================ */
 
 const translations = {
   en: {
+    "meta.title": "Mohanad Hussein — Junior Frontend Developer & AI Automation",
+    "meta.description": "Portfolio of Mohanad Hussein, a junior frontend developer in Amman, Jordan. Responsive JavaScript interfaces and AI automation with n8n, OpenAI, Pinecone RAG and Supabase.",
+
+    "skip": "Skip to content",
+    "nav.aria": "Main navigation",
+    "nav.menu": "Menu",
     "nav.about": "About",
     "nav.projects": "Projects",
     "nav.skills": "Skills",
     "nav.education": "Education",
     "nav.contact": "Contact",
+    "nav.cv": "CV",
+    "logo.aria": "MH. Mohanad Hussein — back to top",
 
-    "hero.available": "Open to work — jobs & freelance",
-    "hero.title": "Junior Front-End Developer | AI Automation & n8n Workflows",
-    "hero.bio": "Junior front-end developer and AI automation builder. I built N-Pulse AI — an n8n, OpenAI and Pinecone platform that classifies and routes citizen reports — and Taskora, a responsive task manager built with plain JavaScript.",
+    "hero.available": "Open to junior roles & freelance",
     "hero.name": "Mohanad Hussein",
-    "hero.ctaContact": "Contact me",
-    "hero.ctaCVFrontend": "CV — Frontend",
-    "hero.ctaCVAutomation": "CV — Automation",
+    "hero.title": "Junior Frontend Developer · AI Automation & n8n",
+    "hero.bio": "I build responsive web interfaces with JavaScript, HTML and CSS, and practical AI workflows with n8n, OpenAI and Supabase. My projects include Taskora, a task manager with full CRUD and Local Storage, and N-Pulse AI, a citizen-report triage system with RAG classification and JWT-protected updates.",
+    "hero.focusAria": "Focus areas",
+    "hero.focus1": "Frontend interfaces",
+    "hero.focus2": "n8n workflows",
+    "hero.focus3": "RAG / OpenAI",
+    "hero.focus4": "Supabase",
+    "hero.ctaProjects": "View projects",
+    "hero.ctaCV": "Download CV",
+    "hero.meta": "Amman, Jordan · Remote-friendly · Arabic / English",
     "link.email": "Email",
 
     "about.label": "About",
-    "about.title": "Practical interfaces and automated workflows",
-    "about.p1": "Computer Science graduate and junior front-end developer with hands-on AI automation experience. I build responsive interfaces with JavaScript, HTML and CSS, and end-to-end workflows with n8n, OpenAI and Pinecone RAG — including Taskora, a task manager with full CRUD, search and Local Storage, and the N-Pulse AI reporting portal with token-based authentication and role-based access.",
-    "about.p2": "Seeking a junior front-end or AI automation role where I can grow while shipping clean, user-focused products.",
+    "about.title": "Frontend interfaces, practical automation",
+    "about.p1": "I am a Computer Science graduate and junior frontend developer based in Amman. I build responsive interfaces with JavaScript, HTML and CSS, and I have hands-on experience building AI automation with n8n, OpenAI and Pinecone RAG.",
+    "about.p2": "My main projects are Taskora, a task manager with full CRUD, search, filtering and Local Storage, and N-Pulse AI, a citizen-report triage system with AI classification, a five-document RAG knowledge base, Supabase storage, and JWT-authenticated employee updates with department-level authorization.",
+    "about.p3": "I am looking for a junior frontend or AI automation role where I can keep learning and ship clean, useful work.",
+    "about.factsAria": "Quick facts",
+    "about.focusLabel": "Focus",
+    "about.focusValue": "Frontend development & AI workflow automation",
     "about.basedLabel": "Based in",
+    "about.based": "Amman, Jordan",
     "about.langsTitle": "Languages",
     "about.arabic": "Arabic — Native",
-    "about.english": "English — Intermediate (Strong Written Communication)",
-    "about.statusTitle": "Status",
-    "about.status": "Available for junior roles & freelance",
+    "about.english": "English — Intermediate (strong written communication)",
+    "about.statusTitle": "Availability",
+    "about.status": "Junior roles & freelance",
+    "about.cvLabel": "CVs",
+    "about.cvFrontend": "Frontend CV",
+    "about.cvAutomation": "Automation CV",
 
     "projects.label": "Projects",
-    "projects.title": "Selected work",
+    "projects.title": "Selected projects",
+    "projects.intro": "Two personal projects that show frontend implementation and AI workflow design. Both are open source.",
+    "projects.techAria": "Technologies used",
 
-    "npulse.status": "Completed — personal project",
-    "npulse.sub": "Municipal Infrastructure Reporting & Triage System",
-    "npulse.desc": "A smart neighborhood issue-reporting platform built on n8n. Citizens submit reports (roads, water, electricity, waste, public safety) through a web form, an AI agent classifies each one using a RAG knowledge base, and the report is stored, tracked and routed to the responsible department.",
-    "npulse.contrib": "My contribution",
-    "npulse.c1": "Built the end-to-end intake workflow: form → validation → AI classification → tracking ID → Supabase, Google Sheets and confirmation email.",
-    "npulse.c2": "Designed a five-document RAG knowledge base and a separate ingestion workflow that embeds and indexes it into Pinecone.",
-    "npulse.c3": "Implemented an AI agent (OpenAI + Pinecone) that assigns department, priority and category from free-text reports.",
-    "npulse.c4": "Built a secure SCRM webhook protected by Supabase JWT, with department authorization and proper 400/401/403/404 responses.",
-    "npulse.c5": "Added employee notifications with formatted RTL emails, Supabase Storage image uploads and a Google Sheets backup.",
-    "npulse.note": "Open source: every n8n workflow, the RAG knowledge base and a full setup guide are published on GitHub.",
+    "npulse.status": "Personal project · 2026",
+    "npulse.sub": "AI citizen-report intake & triage system",
+    "npulse.problemLabel": "The problem",
+    "npulse.problem": "Citizen reports arrive as free text through different channels, so staff have to read, classify, prioritize and route each one manually.",
+    "npulse.solutionLabel": "The solution",
+    "npulse.solution": "An n8n-based intake and triage pipeline. A public form captures the report, an OpenAI agent grounded in a five-document Pinecone knowledge base suggests the department, priority and category, and the report is stored, tracked and sent to the responsible employee.",
+    "npulse.featuresLabel": "Key features",
+    "npulse.f1": "Public n8n form for citizen details, issue type, location and an optional photo.",
+    "npulse.f2": "AI agent using OpenAI and Pinecone RAG to suggest department, priority and category from free text.",
+    "npulse.f3": "Unique tracking ID, Supabase record and Google Sheets backup.",
+    "npulse.f4": "Arabic RTL confirmation email to the citizen and an instant alert to the assigned employee.",
+    "npulse.f5": "JWT-verified employee update webhook with department-level authorization and 400/401/403/404 responses.",
+    "npulse.f6": "Separate knowledge-ingestion workflow that embeds and indexes five guidance documents into Pinecone.",
+    "npulse.roleLabel": "My contribution",
+    "npulse.role": "I designed and built the workflows, validation logic, RAG knowledge base, Supabase storage, Google Sheets backup, Gmail notifications and the authenticated update API as a personal project.",
+    "npulse.note": "Open source: all four n8n workflows, the five knowledge-base documents and a setup guide are in the repository.",
     "npulse.repo": "GitHub repository",
-    "npulse.how": "How it works",
-    "npulse.howSub": "Three n8n workflows behind the platform — pick a step to preview it.",
+    "npulse.workflows": "View workflows",
+    "npulse.kb": "Knowledge base",
+    "npulse.how": "Runtime workflows",
+    "npulse.howSub": "Three runtime workflows behind the platform — plus a separate knowledge-ingestion workflow. Select a step to preview it.",
     "npulse.tab1": "Report intake",
     "npulse.tab2": "Employee update",
     "npulse.tab3": "Alerting",
@@ -54,51 +85,56 @@ const translations = {
     "npulse.cap2": "The employee's identity and department are verified, the report is updated, the citizen is notified and a backup is saved.",
     "npulse.cap3": "A new report triggers a lookup for the responsible employee and sends an instant email alert with the report details.",
 
-    "taskora.status": "Completed — personal project",
-    "taskora.sub": "Task Management Web Application",
-    "taskora.desc": "A responsive task management web app built with plain HTML, CSS and JavaScript, with a clean interface that supports dark and light mode.",
-    "taskora.features": "Features",
-    "taskora.c1": "Full CRUD functionality: create, read, update and delete tasks.",
-    "taskora.c2": "Real-time search and a filtering system for easy task navigation.",
-    "taskora.c3": "Data persistence with Local Storage, kept after closing the browser.",
-    "taskora.c4": "Interactive UI behaviour through DOM manipulation and event-driven JavaScript.",
+    "taskora.status": "Personal project · 2026",
+    "taskora.sub": "Task management web application",
+    "taskora.problemLabel": "The problem",
+    "taskora.problem": "Simple task lists are easy to start but hard to keep organized without search, filtering and persistence.",
+    "taskora.solutionLabel": "The solution",
+    "taskora.solution": "A single-page task manager built with vanilla JavaScript. Tasks are created, edited, completed and deleted in the browser, saved to Local Storage, and filtered or searched without a page reload.",
+    "taskora.featuresLabel": "Key features",
+    "taskora.f1": "Create, edit, complete and delete tasks.",
+    "taskora.f2": "Search tasks as you type.",
+    "taskora.f3": "Filter by All, Completed or Pending.",
+    "taskora.f4": "Persist tasks in Local Storage between browser sessions.",
+    "taskora.f5": "Switch between dark and light themes; the choice is saved.",
+    "taskora.f6": "Live totals for total, completed and pending tasks.",
+    "taskora.f7": "Responsive layout with a mobile breakpoint at 480px.",
+    "taskora.roleLabel": "My contribution",
+    "taskora.role": "I built the interface and all application logic: DOM rendering, CRUD actions, search, filters, Local Storage persistence and the saved theme toggle.",
     "taskora.demo": "Live demo",
     "taskora.repo": "GitHub repository",
     "taskora.how": "How it looks",
-    "taskora.howSub": "Two themes, one task manager — tap a tab to preview it.",
+    "taskora.howSub": "Two themes, one task manager — select a tab to preview it.",
     "taskora.tab1": "Dark mode",
     "taskora.tab2": "Light mode",
     "taskora.cap1": "Taskora interface — dark mode",
     "taskora.cap2": "Taskora interface — light mode",
 
     "skills.label": "Skills",
-    "skills.title": "My skills at their current levels",
-    "skills.frontend": "Front-End",
+    "skills.title": "Skills, grouped by how I use them",
+    "skills.intro": "Only tools and concepts I have used in the projects above. No percentages or self-assigned levels.",
+    "skills.languages": "Programming Languages",
+    "skills.frontend": "Frontend Development",
     "skills.ai": "AI & Automation",
-    "skills.tools": "Tools",
-    "skills.note": "Levels reflect my current hands-on experience — not future goals.",
-
+    "skills.backend": "Backend & Databases",
+    "skills.tools": "Development Tools",
     "skill.responsive": "Responsive Web Design",
-    "skill.js": "JavaScript (ES6+)",
     "skill.dom": "DOM Manipulation",
+    "skill.semantic": "Semantic HTML",
+    "skill.theming": "Theme switching",
+    "skill.crudUi": "CRUD interfaces",
     "skill.storage": "Local Storage",
-    "skill.crud": "CRUD Operations",
-    "skill.n8n": "n8n & Workflow Automation",
-    "skill.openai": "OpenAI & AI Agents",
-    "skill.prompts": "System Prompts",
-    "skill.integrations": "Google Sheets Integrations",
-    "skill.webhooks": "Webhooks & JSON",
-    "skill.memory": "Conversation Memory & Debugging",
-    "skill.agents": "AI Agents",
+    "skill.agents": "AI agents",
     "skill.rag": "Pinecone (RAG)",
-    "skill.jwt": "JWT / Token-Based Auth & RBAC",
-    "skill.gmail": "Gmail API",
-    "skills.alsoLabel": "Also working with:",
-
-    "level.basic": "Basic",
-    "level.intermediate": "Intermediate",
-    "level.strong": "Strong",
-    "level.learning": "Learning & improving",
+    "skill.prompts": "Prompt / system message design",
+    "skill.webhooks": "Webhooks & JSON",
+    "skill.orchestration": "Workflow orchestration",
+    "skill.gmail": "Gmail integration",
+    "skill.supabase": "Supabase (database, auth, storage)",
+    "skill.apis": "REST / HTTP APIs",
+    "skill.jwt": "JWT authentication",
+    "skill.deptAuth": "Department-level authorization",
+    "skills.note": "No skill bars or proficiency percentages — just the stack I have actually used.",
 
     "edu.label": "Education",
     "edu.title": "Education & certifications",
@@ -112,111 +148,162 @@ const translations = {
     "cert.htux": "Front-End Web Development — HTUx (Numo) | 2025",
 
     "contact.label": "Contact",
-    "contact.title": "Get in touch",
-    "contact.text": "I am available for junior developer roles and freelance work — in Jordan or remotely. Feel free to reach out.",
-    "contact.emailBtn": "Send an email",
-    "contact.linkedinBtn": "View LinkedIn",
+    "contact.title": "Let's talk",
+    "contact.text": "I am based in Amman, Jordan and open to junior frontend, web development, AI automation and n8n roles — on-site or remote.",
+    "contact.emailLabel": "Email",
+    "contact.copyEmail": "Copy email",
+    "contact.copied": "Email copied",
+    "contact.copyFailed": "Couldn't copy automatically — the email is selected, press Ctrl+C.",
+    "contact.locationLabel": "Location",
+    "contact.location": "Amman, Jordan (UTC+3)",
+    "contact.availabilityLabel": "Availability",
+    "contact.availability": "Junior roles & freelance",
+    "contact.emailBtn": "Send email",
+    "contact.linkedinBtn": "LinkedIn",
+    "contact.githubBtn": "GitHub",
+    "contact.cvLabel": "CVs",
+    "contact.cvFrontend": "Frontend CV (PDF)",
+    "contact.cvAutomation": "Automation CV (PDF)",
 
+    "footer.top": "Back to top",
+    "footer.navAria": "Footer",
+    "top.aria": "Back to top",
     "lightbox.close": "Close",
     "lightbox.aria": "Image preview",
-    "top.aria": "Back to top",
+    "lightbox.open": "Enlarge image"
   },
 
   ar: {
+    "meta.title": "مهند حسين — مطوّر واجهات أمامية مبتدئ وأتمتة بالذكاء الاصطناعي",
+    "meta.description": "موقع مهند حسين، مطوّر واجهات أمامية مبتدئ في عمّان، الأردن. واجهات متجاوبة بـ JavaScript، وأتمتة بالذكاء الاصطناعي باستخدام n8n وOpenAI وPinecone RAG وSupabase.",
+
+    "skip": "انتقل إلى المحتوى",
+    "nav.aria": "التنقل الرئيسي",
+    "nav.menu": "القائمة",
     "nav.about": "نبذة",
     "nav.projects": "المشاريع",
     "nav.skills": "المهارات",
     "nav.education": "التعليم",
     "nav.contact": "التواصل",
+    "nav.cv": "السيرة",
+    "logo.aria": "MH. مهند حسين — العودة إلى الأعلى",
 
-    "hero.available": "متاح للعمل — وظائف ومشاريع حرّة",
-    "hero.title": "مطوّر واجهات أمامية مبتدئ | أتمتة بالذكاء الاصطناعي وn8n",
-    "hero.bio": "مطوّر واجهات أمامية مبتدئ وأعمل على أتمتة سير العمل بالذكاء الاصطناعي. أنجزت N-Pulse AI، منصة بلاغات مواطنين مبنية على n8n وOpenAI وPinecone تصنّف البلاغات وتوجّهها، وTaskora، تطبيق إدارة مهام متجاوب بـ JavaScript خام.",
+    "hero.available": "متاح لوظائف المبتدئين والعمل الحر",
     "hero.name": "مهند حسين",
-    "hero.ctaContact": "تواصل معي",
-    "hero.ctaCVFrontend": "السيرة — واجهات",
-    "hero.ctaCVAutomation": "السيرة — أتمتة",
+    "hero.title": "مطوّر واجهات أمامية مبتدئ · أتمتة بالذكاء الاصطناعي وn8n",
+    "hero.bio": "أبني واجهات ويب متجاوبة بـ JavaScript وHTML وCSS، وسير عمل عملي بالذكاء الاصطناعي باستخدام n8n وOpenAI وSupabase. من مشاريعي Taskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وحفظ في Local Storage، وN-Pulse AI، نظام لتصنيف بلاغات المواطنين باستخدام RAG وتحديثات محمية بـ JWT.",
+    "hero.focusAria": "مجالات التركيز",
+    "hero.focus1": "واجهات أمامية",
+    "hero.focus2": "سير عمل n8n",
+    "hero.focus3": "RAG / OpenAI",
+    "hero.focus4": "Supabase",
+    "hero.ctaProjects": "عرض المشاريع",
+    "hero.ctaCV": "تحميل السيرة",
+    "hero.meta": "عمّان، الأردن · مناسب للعمل عن بُعد · العربية / الإنجليزية",
     "link.email": "البريد الإلكتروني",
 
     "about.label": "نبذة",
-    "about.title": "واجهات عملية وسير عمل مؤتمت",
-    "about.p1": "خريج علوم حاسوب ومطوّر واجهات أمامية مبتدئ بخبرة عملية في أتمتة الذكاء الاصطناعي. أبني واجهات متجاوبة بـ JavaScript وHTML وCSS، وسير عمل متكامل بـ n8n وOpenAI وPinecone RAG — بما فيها Taskora، تطبيق إدارة مهام بوظائف CRUD كاملة وبحث وحفظ في Local Storage، وN-Pulse AI، بوابة تقارير بنظام مصادقة بالتوكن وصلاحيات حسب القسم.",
-    "about.p2": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو أتمتة الذكاء الاصطناعي، أنمو فيها من خلال بناء منتجات نظيفة تخدم المستخدم أولًا.",
+    "about.title": "واجهات أمامية وأتمتة عملية",
+    "about.p1": "أنا خريج علوم حاسوب ومطوّر واجهات أمامية مبتدئ مقيم في عمّان. أبني واجهات متجاوبة بـ JavaScript وHTML وCSS، ولدي خبرة عملية في بناء أتمتة الذكاء الاصطناعي باستخدام n8n وOpenAI وPinecone RAG.",
+    "about.p2": "مشروعاي الرئيسيان هما Taskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وبحث وتصفية وحفظ في Local Storage، وN-Pulse AI، نظام لتصنيف بلاغات المواطنين يشمل تصنيفًا بالذكاء الاصطناعي، وقاعدة معرفة RAG من خمسة مستندات، وتخزينًا في Supabase، وتحديثات للموظفين محمية بـ JWT مع صلاحيات على مستوى القسم.",
+    "about.p3": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو أتمتة الذكاء الاصطناعي لأستمر في التعلّم وتقديم عمل نظيف ومفيد.",
+    "about.factsAria": "معلومات سريعة",
+    "about.focusLabel": "مجال التركيز",
+    "about.focusValue": "تطوير الواجهات وأتمتة سير العمل بالذكاء الاصطناعي",
     "about.basedLabel": "مقر الإقامة",
+    "about.based": "عمّان، الأردن",
     "about.langsTitle": "اللغات",
     "about.arabic": "العربية — لغة أم",
     "about.english": "الإنجليزية — متوسط (تواصل كتابي قوي)",
-    "about.statusTitle": "الحالة",
-    "about.status": "متاح لوظائف المبتدئين والعمل الحر",
+    "about.statusTitle": "الإتاحة",
+    "about.status": "وظائف مبتدئين وعمل حر",
+    "about.cvLabel": "السير الذاتية",
+    "about.cvFrontend": "سيرة الواجهات",
+    "about.cvAutomation": "سيرة الأتمتة",
 
     "projects.label": "المشاريع",
-    "projects.title": "أعمال مختارة",
+    "projects.title": "مشاريع مختارة",
+    "projects.intro": "مشروعان شخصيان يوضحان تنفيذ الواجهات وتصميم سير عمل الذكاء الاصطناعي. كلاهما مفتوح المصدر.",
+    "projects.techAria": "التقنيات المستخدمة",
 
-    "npulse.status": "مكتمل — مشروع شخصي",
-    "npulse.sub": "نظام بلاغات البنية التحتية البلدية وتصنيفها",
-    "npulse.desc": "منصة ذكية لبلاغات الأحياء مبنية على n8n. يرسل المواطن بلاغه (طرق، مياه، كهرباء، نفايات، أمن عام) عبر نموذج ويب، ويصنّفه وكيل ذكاء اصطناعي بالاعتماد على قاعدة معرفة RAG، ثم يُحفظ البلاغ ويُتابَع ويُوجّه إلى القسم المسؤول.",
-    "npulse.contrib": "مساهمتي في المشروع",
-    "npulse.c1": "بناء سير عمل الاستقبال من البداية للنهاية: النموذج ← التحقق ← التصنيف الذكي ← رقم التتبع ← Supabase وGoogle Sheets وإيميل التأكيد.",
-    "npulse.c2": "تصميم قاعدة معرفة RAG من خمسة مستندات وسير عمل مستقل لتضمينها وفهرستها في Pinecone.",
-    "npulse.c3": "تطوير وكيل ذكي (OpenAI + Pinecone) يحدّد القسم والأولوية والفئة من نص البلاغ الحر.",
-    "npulse.c4": "بناء Webhook آمن لتحديث البلاغات محمي بـ Supabase JWT، مع التحقق من صلاحية القسم واستجابات 400/401/403/404.",
-    "npulse.c5": "إضافة إشعارات الموظفين عبر إيميلات HTML منسّقة (RTL)، ورفع الصور إلى Supabase Storage، ونسخة احتياطية على Google Sheets.",
-    "npulse.note": "مفتوح المصدر: كل سير عمل n8n وقاعدة المعرفة ودليل تركيب كامل منشورة على GitHub.",
+    "npulse.status": "مشروع شخصي · 2026",
+    "npulse.sub": "نظام استقبال وتصنيف بلاغات المواطنين بالذكاء الاصطناعي",
+    "npulse.problemLabel": "المشكلة",
+    "npulse.problem": "تصل بلاغات المواطنين كنصوص حرة عبر قنوات مختلفة، ما يضطر الموظفين إلى قراءتها وتصنيفها وتحديد أولويتها وتوجيهها يدويًا.",
+    "npulse.solutionLabel": "الحل",
+    "npulse.solution": "مسار استقبال وتصنيف مبني على n8n. يلتقط نموذج عام البلاغ، ويقترح وكيل OpenAI مدعوم بقاعدة معرفة Pinecone من خمسة مستندات القسم والأولوية والفئة، ثم يُخزَّن البلاغ ويُتابَع ويُرسَل إلى الموظف المسؤول.",
+    "npulse.featuresLabel": "أبرز الميزات",
+    "npulse.f1": "نموذج n8n عام لبيانات المواطن ونوع المشكلة والموقع وصورة اختيارية.",
+    "npulse.f2": "وكيل ذكاء اصطناعي يستخدم OpenAI وPinecone RAG لاقتراح القسم والأولوية والفئة من النص الحر.",
+    "npulse.f3": "رقم تتبع فريد، وسجل في Supabase، ونسخة احتياطية في Google Sheets.",
+    "npulse.f4": "بريد تأكيد عربي باتجاه RTL للمواطن، وإشعار فوري للموظف المسؤول.",
+    "npulse.f5": "Webhook لتحديث البلاغات محمي بـ JWT، مع صلاحيات على مستوى القسم واستجابات 400/401/403/404.",
+    "npulse.f6": "سير عمل مستقل لتضمين خمسة مستندات إرشادية وفهرستها في Pinecone.",
+    "npulse.roleLabel": "مساهمتي",
+    "npulse.role": "صممت وبنيت سير العمل ومنطق التحقق وقاعدة معرفة RAG وتخزين Supabase والنسخ الاحتياطي في Google Sheets وإشعارات Gmail وواجهة التحديث المحمية، ضمن مشروع شخصي.",
+    "npulse.note": "مفتوح المصدر: جميع مسارات n8n الأربعة ومستندات قاعدة المعرفة الخمسة ودليل التركيب متاحة في المستودع.",
     "npulse.repo": "مستودع GitHub",
-    "npulse.how": "كيف يعمل",
-    "npulse.howSub": "ثلاثة مسارات عمل في n8n خلف المنصة — اختر خطوة لعرضها.",
+    "npulse.workflows": "عرض مسارات العمل",
+    "npulse.kb": "قاعدة المعرفة",
+    "npulse.how": "مسارات العمل التشغيلية",
+    "npulse.howSub": "ثلاثة مسارات تشغيلية خلف المنصة، إضافة إلى سير عمل مستقل لتضمين المعرفة. اختر خطوة لعرضها.",
     "npulse.tab1": "استقبال البلاغ",
     "npulse.tab2": "تحديث الموظف",
     "npulse.tab3": "الإشعارات",
-    "npulse.cap1": "يرسل المواطن بلاغه، ويصنّفه الذكاء الاصطناعي بالاعتماد على قاعدة معرفة RAG، ثم يُخزَّن البلاغ ويُرسَل تأكيد الاستلام.",
+    "npulse.cap1": "يرسل المواطن بلاغه، ويصنّفه الذكاء الاصطناعي باستخدام قاعدة معرفة RAG، ثم يُخزَّن البلاغ ويُرسَل تأكيد الاستلام.",
     "npulse.cap2": "يتم التحقق من هوية الموظف وقسمه، ثم تحديث البلاغ وإشعار المواطن وحفظ نسخة احتياطية.",
     "npulse.cap3": "وصول بلاغ جديد يفعّل البحث عن الموظف المسؤول عن القسم وإرسال إشعار فوري بالبريد الإلكتروني.",
 
-    "taskora.status": "مكتمل — مشروع شخصي",
+    "taskora.status": "مشروع شخصي · 2026",
     "taskora.sub": "تطبيق ويب لإدارة المهام",
-    "taskora.desc": "تطبيق إدارة مهام متجاوب مبني بـ HTML وCSS وJavaScript خام، بواجهة نظيفة تدعم الوضعين الداكن والفاتح.",
-    "taskora.features": "الميزات",
-    "taskora.c1": "وظائف كاملة: إضافة وقراءة وتعديل وحذف المهام.",
-    "taskora.c2": "بحث فوري ونظام تصفية لتسهيل التنقل بين المهام.",
-    "taskora.c3": "حفظ البيانات في Local Storage لتدوم بعد إغلاق المتصفح.",
-    "taskora.c4": "تفاعل الواجهة عبر DOM manipulation وأحداث JavaScript.",
+    "taskora.problemLabel": "المشكلة",
+    "taskora.problem": "قوائم المهام البسيطة سهلة البداية لكن يصعب تنظيمها دون بحث وتصفية وحفظ للبيانات.",
+    "taskora.solutionLabel": "الحل",
+    "taskora.solution": "تطبيق إدارة مهام من صفحة واحدة مبني بـ JavaScript خام. تُنشأ المهام وتُعدَّل وتُكمَل وتُحذف داخل المتصفح، وتُحفظ في Local Storage، وتُصفَّى أو تُبحث دون إعادة تحميل الصفحة.",
+    "taskora.featuresLabel": "أبرز الميزات",
+    "taskora.f1": "إنشاء المهام وتعديلها وإكمالها وحذفها.",
+    "taskora.f2": "البحث في المهام أثناء الكتابة.",
+    "taskora.f3": "التصفية حسب الكل أو المكتمل أو المعلّق.",
+    "taskora.f4": "حفظ المهام في Local Storage بين جلسات المتصفح.",
+    "taskora.f5": "التبديل بين الوضعين الداكن والفاتح مع حفظ الاختيار.",
+    "taskora.f6": "عدّادات مباشرة لإجمالي المهام والمكتملة والمعلّقة.",
+    "taskora.f7": "تصميم متجاوب مع نقطة تحوّل للجوال عند 480px.",
+    "taskora.roleLabel": "مساهمتي",
+    "taskora.role": "بنيت الواجهة وكل منطق التطبيق: عرض DOM، وعمليات CRUD، والبحث، والتصفية، والحفظ في Local Storage، وتبديل الثيم المحفوظ.",
     "taskora.demo": "تجربة مباشرة",
     "taskora.repo": "مستودع GitHub",
     "taskora.how": "شكل التطبيق",
-    "taskora.howSub": "ثيمين لتطبيق واحد — اضغط على تبويب لمعاينته.",
+    "taskora.howSub": "ثيمان لتطبيق واحد — اختر تبويبًا لمعاينته.",
     "taskora.tab1": "الوضع الداكن",
     "taskora.tab2": "الوضع الفاتح",
     "taskora.cap1": "واجهة Taskora — الوضع الداكن",
     "taskora.cap2": "واجهة Taskora — الوضع الفاتح",
 
     "skills.label": "المهارات",
-    "skills.title": "مهاراتي بمستوياتها الحالية",
-    "skills.frontend": "الواجهات الأمامية",
+    "skills.title": "المهارات حسب طريقة استخدامي لها",
+    "skills.intro": "أدوات ومفاهيم استخدمتها في المشاريع أعلاه فقط. بلا نسب أو مستويات تقييم ذاتي.",
+    "skills.languages": "لغات البرمجة",
+    "skills.frontend": "تطوير الواجهات الأمامية",
     "skills.ai": "الذكاء الاصطناعي والأتمتة",
-    "skills.tools": "الأدوات",
-    "skills.note": "المستويات تعكس خبرتي العملية الحالية — وليست أهدافًا مستقبلية.",
-
+    "skills.backend": "الخلفية وقواعد البيانات",
+    "skills.tools": "أدوات التطوير",
     "skill.responsive": "التصميم المتجاوب",
-    "skill.js": "JavaScript (ES6+)",
     "skill.dom": "التعامل مع DOM",
+    "skill.semantic": "HTML الدلالي",
+    "skill.theming": "تبديل الثيم",
+    "skill.crudUi": "واجهات CRUD",
     "skill.storage": "Local Storage",
-    "skill.crud": "عمليات CRUD",
-    "skill.n8n": "n8n وأتمتة سير العمل",
-    "skill.openai": "OpenAI ووكلاء الذكاء الاصطناعي",
-    "skill.prompts": "موجهات النظام (System Prompts)",
-    "skill.integrations": "تكاملات Google Sheets",
-    "skill.webhooks": "Webhooks وJSON",
-    "skill.memory": "ذاكرة المحادثات ومعالجة الأخطاء",
     "skill.agents": "وكلاء الذكاء الاصطناعي",
     "skill.rag": "Pinecone (RAG)",
-    "skill.jwt": "JWT / مصادقة بالتوكن وRBAC",
-    "skill.gmail": "Gmail API",
-    "skills.alsoLabel": "وأعمل أيضًا مع:",
-
-    "level.basic": "أساسي",
-    "level.intermediate": "متوسط",
-    "level.strong": "قوي",
-    "level.learning": "مرحلة التعلّم والتحسين",
+    "skill.prompts": "تصميم الموجهات ورسائل النظام",
+    "skill.webhooks": "Webhooks وJSON",
+    "skill.orchestration": "تنسيق سير العمل",
+    "skill.gmail": "تكامل Gmail",
+    "skill.supabase": "Supabase (قاعدة بيانات، مصادقة، تخزين)",
+    "skill.apis": "واجهات REST / HTTP",
+    "skill.jwt": "مصادقة JWT",
+    "skill.deptAuth": "صلاحيات على مستوى القسم",
+    "skills.note": "بلا أشرطة مهارات أو نسب مئوية — فقط التقنيات التي استخدمتها فعليًا.",
 
     "edu.label": "التعليم",
     "edu.title": "التعليم والشهادات",
@@ -230,14 +317,29 @@ const translations = {
     "cert.htux": "تطوير الويب الأمامي — HTUx (Numo) | 2025",
 
     "contact.label": "التواصل",
-    "contact.title": "تواصل معي",
-    "contact.text": "متاح لوظائف مطوّر مبتدئ ومشاريع عمل حرّة — في الأردن أو عن بُعد. لا تتردد في مراسلتي.",
-    "contact.emailBtn": "أرسل بريدًا إلكترونيًا",
-    "contact.linkedinBtn": "عرض ملف LinkedIn",
+    "contact.title": "لنتحدث",
+    "contact.text": "أقيم في عمّان، الأردن، وأبحث عن فرص مبتدئين في تطوير الواجهات أو الويب أو أتمتة الذكاء الاصطناعي أو n8n — حضوريًا أو عن بُعد.",
+    "contact.emailLabel": "البريد الإلكتروني",
+    "contact.copyEmail": "نسخ البريد",
+    "contact.copied": "تم نسخ البريد",
+    "contact.copyFailed": "تعذّر النسخ تلقائيًا — تم تحديد البريد، اضغط Ctrl+C.",
+    "contact.locationLabel": "الموقع",
+    "contact.location": "عمّان، الأردن (UTC+3)",
+    "contact.availabilityLabel": "الإتاحة",
+    "contact.availability": "وظائف مبتدئين وعمل حر",
+    "contact.emailBtn": "أرسل بريدًا",
+    "contact.linkedinBtn": "LinkedIn",
+    "contact.githubBtn": "GitHub",
+    "contact.cvLabel": "السير الذاتية",
+    "contact.cvFrontend": "سيرة الواجهات (PDF)",
+    "contact.cvAutomation": "سيرة الأتمتة (PDF)",
 
+    "footer.top": "العودة إلى الأعلى",
+    "footer.navAria": "روابط التذييل",
+    "top.aria": "العودة إلى الأعلى",
     "lightbox.close": "إغلاق",
     "lightbox.aria": "معاينة صورة",
-    "top.aria": "العودة إلى الأعلى"
+    "lightbox.open": "تكبير الصورة"
   }
 };
 
@@ -246,6 +348,23 @@ const langBtn = document.getElementById("langBtn");
 
 function currentLang() {
   return document.documentElement.lang === "ar" ? "ar" : "en";
+}
+
+function updateMeta(dict) {
+  document.title = dict["meta.title"];
+
+  const pairs = [
+    ['meta[name="description"]', dict["meta.description"]],
+    ['meta[property="og:title"]', dict["meta.title"]],
+    ['meta[property="og:description"]', dict["meta.description"]],
+    ['meta[name="twitter:title"]', dict["meta.title"]],
+    ['meta[name="twitter:description"]', dict["meta.description"]]
+  ];
+
+  pairs.forEach(([selector, value]) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("content", value);
+  });
 }
 
 function applyLang(lang) {
@@ -263,150 +382,129 @@ function applyLang(lang) {
     if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
   });
 
-  // Button shows the *other* language
-  langBtn.textContent = lang === "ar" ? "English" : "العربية";
+  if (langBtn) {
+    // The button shows the *other* language.
+    langBtn.textContent = lang === "ar" ? "English" : "العربية";
+    langBtn.setAttribute("lang", lang === "ar" ? "en" : "ar");
+  }
+
+  updateMeta(dict);
 
   try { localStorage.setItem("mh-lang", lang); } catch (e) {}
 
-  // Let other components (e.g. the skills marquee) react to the switch
   document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
 }
 
-langBtn.addEventListener("click", () => {
-  applyLang(currentLang() === "ar" ? "en" : "ar");
-});
+if (langBtn) {
+  langBtn.addEventListener("click", () => {
+    applyLang(currentLang() === "ar" ? "en" : "ar");
+  });
+}
 
 applyLang(currentLang());
 
-/* ---------- Skills marquee: endless auto-scroll + drag (mouse & touch) ---------- */
-const marquee = document.querySelector(".marquee");
-const marqueeTrack = document.querySelector(".marquee-track");
-
-if (marquee && marqueeTrack) {
-  const gap = parseFloat(getComputedStyle(marqueeTrack).columnGap) || 0;
-
-  // Move the cards into one group, then add an identical copy so the
-  // loop can wrap without ever showing an empty edge.
-  const group = document.createElement("div");
-  group.className = "marquee-group";
-  while (marqueeTrack.firstElementChild) group.append(marqueeTrack.firstElementChild);
-  group.querySelectorAll("img").forEach((img) => { img.alt = ""; });
-
-  const clone = group.cloneNode(true);
-  clone.setAttribute("aria-hidden", "true");
-  clone.querySelectorAll("*").forEach((el) => el.setAttribute("aria-hidden", "true"));
-  marqueeTrack.append(group, clone);
-
-  const SPEED = 36; // px per second
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let period = 0;    // distance between the two identical copies
-  let x = 0;         // current translateX in px, kept within (-period, 0]
-  let dragging = false;
-  let lastPointerX = 0;
-  let lastTime = 0;
-
-  // English: cards travel left -> right. Arabic: cards travel right -> left.
-  const direction = () => (document.documentElement.lang === "ar" ? -1 : 1);
-
-  function wrap() {
-    if (period <= 0) return;
-    while (x > 0) x -= period;
-    while (x <= -period) x += period;
-  }
-
-  function draw() {
-    marqueeTrack.style.transform = "translateX(" + x + "px)";
-  }
-
-  // Show the first card where that language starts reading:
-  // English at the left edge, Arabic at the right edge.
-  function homePhase() {
-    const w = marquee.clientWidth;
-    const g = group.offsetWidth;
-    return direction() === 1 ? 0 : Math.min(0, w - g);
-  }
-
-  function measure() {
-    period = group.offsetWidth + gap;
-    x = homePhase();
-    wrap();
-    draw();
-  }
-
-  measure();
-
-  window.addEventListener("resize", measure, { passive: true });
-  document.addEventListener("langchange", () => { measure(); lastTime = 0; });
-
-  function tick(now) {
-    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 0;
-    lastTime = now;
-    if (!dragging) {
-      x += direction() * SPEED * dt;
-      wrap();
-      draw();
-    }
-    requestAnimationFrame(tick);
-  }
-
-  if (!reduceMotion) requestAnimationFrame(tick);
-
-  /* Drag to scrub — mouse or touch. Vertical page scrolling stays native. */
-  marquee.addEventListener("pointerdown", (e) => {
-    if (!e.isPrimary) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    dragging = true;
-    lastPointerX = e.clientX;
-    lastTime = 0;
-    marquee.classList.add("is-dragging");
-    try { marquee.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-
-  marquee.addEventListener("pointermove", (e) => {
-    if (!dragging || !e.isPrimary) return;
-    x += e.clientX - lastPointerX;
-    lastPointerX = e.clientX;
-    wrap();
-    draw();
-  });
-
-  function endDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    lastTime = 0; // resume the auto-scroll without a time jump
-    marquee.classList.remove("is-dragging");
-    try { marquee.releasePointerCapture(e.pointerId); } catch (err) {}
-  }
-
-  marquee.addEventListener("pointerup", endDrag);
-  marquee.addEventListener("pointercancel", endDrag);
-  marquee.addEventListener("dragstart", (e) => e.preventDefault());
-}
-
-/* ---------- Mobile nav ---------- */
+/* ---------- Mobile navigation ---------- */
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
 
-navToggle.addEventListener("click", () => {
-  const open = navMenu.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(open));
-});
+function closeNav() {
+  if (!navMenu || !navToggle) return;
+  navMenu.classList.remove("is-open");
+  navToggle.setAttribute("aria-expanded", "false");
+}
 
-navMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
+if (navToggle && navMenu) {
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
   });
-});
 
-/* ---------- Lightbox: click a project screenshot to enlarge ---------- */
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeNav);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
+      closeNav();
+      navToggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      navMenu.classList.contains("is-open") &&
+      !navMenu.contains(e.target) &&
+      !navToggle.contains(e.target)
+    ) {
+      closeNav();
+    }
+  });
+
+  const desktopQuery = window.matchMedia("(min-width: 781px)");
+  const syncNavMode = () => { if (desktopQuery.matches) closeNav(); };
+
+  if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", syncNavMode);
+  else if (desktopQuery.addListener) desktopQuery.addListener(syncNavMode);
+}
+
+/* ---------- Active navigation link ---------- */
+const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+const navSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+function setActiveSection(id) {
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === "#" + id;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+if (navSections.length && "IntersectionObserver" in window) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      });
+    },
+    { rootMargin: "-42% 0px -52% 0px", threshold: 0 }
+  );
+
+  navSections.forEach((section) => spy.observe(section));
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      setActiveSection(link.getAttribute("href").slice(1));
+    });
+  });
+
+  const logo = document.querySelector(".logo");
+  if (logo) logo.addEventListener("click", () => setActiveSection(""));
+}
+
+/* ---------- Lightbox ---------- */
 const lightbox = document.getElementById("lightbox");
-const lightboxImg = lightbox.querySelector("img");
+const lightboxImg = lightbox ? lightbox.querySelector("img") : null;
 const lightboxClose = document.getElementById("lightboxClose");
+const shotImages = Array.from(document.querySelectorAll(".flow .shot img"));
 let lastFocused = null;
 
+function labelShotImages() {
+  if (!shotImages.length) return;
+  const dict = translations[currentLang()];
+
+  shotImages.forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    const alt = img.getAttribute("alt") || "";
+    img.setAttribute("aria-label", (dict["lightbox.open"] || "Enlarge image") + ": " + alt);
+  });
+}
+
 function openLightbox(src, alt) {
+  if (!lightbox || !lightboxImg || !lightboxClose) return;
   lastFocused = document.activeElement;
   lightboxImg.src = src;
   lightboxImg.alt = alt || "";
@@ -416,27 +514,131 @@ function openLightbox(src, alt) {
 }
 
 function closeLightbox() {
+  if (!lightbox) return;
   lightbox.hidden = true;
-  lightboxImg.removeAttribute("src");
+  if (lightboxImg) {
+    lightboxImg.removeAttribute("src");
+    lightboxImg.alt = "";
+  }
   document.body.style.overflow = "";
-  if (lastFocused) lastFocused.focus();
+  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  lastFocused = null;
 }
 
-document.querySelectorAll(".shot img").forEach((img) => {
-  img.addEventListener("click", () => openLightbox(img.src, img.alt));
-});
+if (lightbox && lightboxClose) {
+  shotImages.forEach((img) => {
+    img.addEventListener("click", () => openLightbox(img.src, img.alt));
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(img.src, img.alt);
+      }
+    });
+  });
 
-lightbox.addEventListener("click", closeLightbox);
-lightboxClose.addEventListener("click", (e) => { e.stopPropagation(); closeLightbox(); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  lightboxClose.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeLightbox();
+    }
+
+    if (e.key === "Tab") {
+      // The close button is the only control in the dialog.
+      e.preventDefault();
+      lightboxClose.focus();
+    }
+  });
+}
+
+document.addEventListener("langchange", labelShotImages);
+labelShotImages();
+
+/* ---------- Copy email ---------- */
+const copyEmailBtn = document.getElementById("copyEmail");
+const copyStatus = document.getElementById("copyStatus");
+let copyTimer = null;
+
+function showCopyStatus(text) {
+  if (!copyStatus) return;
+  copyStatus.textContent = text;
+  window.clearTimeout(copyTimer);
+  copyTimer = window.setTimeout(() => {
+    copyStatus.textContent = "";
+  }, 2500);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    try {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+}
+
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    const email = copyEmailBtn.dataset.email || "";
+    const ok = await copyText(email);
+    const dict = translations[currentLang()];
+
+    if (!ok) {
+      // Keep the address reachable if the browser blocks clipboard access.
+      const link = document.querySelector(".contact-value a");
+      if (link && window.getSelection) {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+
+    if (copyStatus) {
+      copyStatus.classList.toggle("is-ok", ok);
+      copyStatus.classList.toggle("is-error", !ok);
+    }
+    showCopyStatus(ok ? dict["contact.copied"] : dict["contact.copyFailed"]);
+  });
+}
+
+document.addEventListener("langchange", () => {
+  if (copyStatus) {
+    copyStatus.textContent = "";
+    copyStatus.classList.remove("is-ok", "is-error");
+  }
 });
 
 /* ---------- Scroll reveal ---------- */
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealElements = Array.from(document.querySelectorAll(".reveal"));
 
 if (prefersReduced || !("IntersectionObserver" in window)) {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  revealElements.forEach((el) => el.classList.add("is-visible"));
 } else {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -450,14 +652,14 @@ if (prefersReduced || !("IntersectionObserver" in window)) {
     { threshold: 0.12 }
   );
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  revealElements.forEach((el) => observer.observe(el));
 }
 
 /* ---------- Back to top ---------- */
 const toTop = document.getElementById("toTop");
 
 if (toTop) {
-  const SHOW_AFTER = 420; // px scrolled before the button appears
+  const SHOW_AFTER = 420;
   let ticking = false;
 
   function syncToTop() {
@@ -474,15 +676,14 @@ if (toTop) {
   syncToTop();
 
   toTop.addEventListener("click", () => {
-    // Smooth by default (html { scroll-behavior: smooth });
-    // instantly when the visitor asked for reduced motion.
     window.scrollTo({ top: 0, left: 0 });
+    setActiveSection("");
 
-    // Keep keyboard users anchored somewhere sensible after the jump.
     const logo = document.querySelector(".logo");
     if (logo) logo.focus({ preventScroll: true });
   });
 }
 
 /* ---------- Footer year ---------- */
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
