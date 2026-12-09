@@ -22,7 +22,7 @@ const translations = {
 
     "about.label": "About",
     "about.title": "Practical interfaces and automated workflows",
-    "about.p1": "Computer Science graduate (2025) focused on front-end development and AI workflow automation. I build projects end to end — from the interface to the automation — including N-Pulse AI, an AI-powered citizen report platform, and Taskora, a task management web app.",
+    "about.p1": "Computer Science graduate (2025) focused on front-end development and AI workflow automation. I build complete projects end to end — from the interface to the automation behind it — including N-Pulse AI, an AI-powered citizen reporting platform built with n8n, OpenAI and Pinecone RAG, and Taskora, a task management app in vanilla JavaScript.",
     "about.p2": "I am looking for a junior front-end or automation role — or freelance work — where I can apply practical problem-solving skills and build reliable, user-focused products.",
     "about.basedLabel": "Based in",
     "about.langsTitle": "Languages",
@@ -135,7 +135,7 @@ const translations = {
 
     "about.label": "نبذة",
     "about.title": "واجهات عملية وسير عمل مؤتمت",
-    "about.p1": "خريج علوم حاسوب (2025) أركّز على تطوير الواجهات الأمامية وأتمتة سير العمل بالذكاء الاصطناعي. أبني المشاريع من البداية للنهاية — من الواجهة إلى الأتمتة — بما فيها N-Pulse AI، منصة بلاغات مواطنين بالذكاء الاصطناعي، وTaskora، تطبيق إدارة مهام.",
+    "about.p1": "خريج علوم حاسوب (2025) أركّز على تطوير الواجهات الأمامية وأتمتة سير العمل بالذكاء الاصطناعي. أبني مشاريع متكاملة من البداية للنهاية — من الواجهة إلى الأتمتة التي تشغّلها — بما فيها N-Pulse AI، منصة بلاغات مواطنين بالذكاء الاصطناعي مبنية على n8n وOpenAI وPinecone RAG، وTaskora، تطبيق إدارة مهام بـ JavaScript خام.",
     "about.p2": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو الأتمتة — أو عمل حرّ — لأطبّق مهاراتي في حل المشكلات وبناء منتجات موثوقة تخدم المستخدم أولًا.",
     "about.basedLabel": "مقر الإقامة",
     "about.langsTitle": "اللغات",
