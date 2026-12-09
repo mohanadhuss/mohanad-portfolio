@@ -22,8 +22,8 @@ const translations = {
 
     "about.label": "About",
     "about.title": "Practical interfaces and automated workflows",
-    "about.p1": "Computer Science graduate (2025) focused on front-end development and AI workflow automation. I build complete projects end to end — from the interface to the automation behind it — including N-Pulse AI, an AI-powered citizen reporting platform built with n8n, OpenAI and Pinecone RAG, and Taskora, a task management app in vanilla JavaScript.",
-    "about.p2": "I am looking for a junior front-end or automation role — or freelance work — where I can apply practical problem-solving skills and build reliable, user-focused products.",
+    "about.p1": "Computer Science graduate and junior front-end developer with hands-on AI automation experience. I build responsive interfaces with JavaScript, HTML and CSS, and end-to-end workflows with n8n, OpenAI and Pinecone RAG — including Taskora, a task manager with full CRUD, search and Local Storage, and the N-Pulse AI reporting portal with token-based authentication and role-based access.",
+    "about.p2": "Seeking a junior front-end or AI automation role where I can grow while shipping clean, user-focused products.",
     "about.basedLabel": "Based in",
     "about.langsTitle": "Languages",
     "about.arabic": "Arabic — Native",
@@ -135,8 +135,8 @@ const translations = {
 
     "about.label": "نبذة",
     "about.title": "واجهات عملية وسير عمل مؤتمت",
-    "about.p1": "خريج علوم حاسوب (2025) أركّز على تطوير الواجهات الأمامية وأتمتة سير العمل بالذكاء الاصطناعي. أبني مشاريع متكاملة من البداية للنهاية — من الواجهة إلى الأتمتة التي تشغّلها — بما فيها N-Pulse AI، منصة بلاغات مواطنين بالذكاء الاصطناعي مبنية على n8n وOpenAI وPinecone RAG، وTaskora، تطبيق إدارة مهام بـ JavaScript خام.",
-    "about.p2": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو الأتمتة — أو عمل حرّ — لأطبّق مهاراتي في حل المشكلات وبناء منتجات موثوقة تخدم المستخدم أولًا.",
+    "about.p1": "خريج علوم حاسوب ومطوّر واجهات أمامية مبتدئ بخبرة عملية في أتمتة الذكاء الاصطناعي. أبني واجهات متجاوبة بـ JavaScript وHTML وCSS، وسير عمل متكامل بـ n8n وOpenAI وPinecone RAG — بما فيها Taskora، تطبيق إدارة مهام بوظائف CRUD كاملة وبحث وحفظ في Local Storage، وN-Pulse AI، بوابة تقارير بنظام مصادقة بالتوكن وصلاحيات حسب القسم.",
+    "about.p2": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو أتمتة الذكاء الاصطناعي، أنمو فيها من خلال بناء منتجات نظيفة تخدم المستخدم أولًا.",
     "about.basedLabel": "مقر الإقامة",
     "about.langsTitle": "اللغات",
     "about.arabic": "العربية — لغة أم",
