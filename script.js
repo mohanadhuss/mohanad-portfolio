@@ -5,8 +5,8 @@
 
 const translations = {
   en: {
-    "meta.title": "Mohanad Hussein — Junior Front-End Developer & AI Automation Developer",
-    "meta.description": "Portfolio of Mohanad Hussein, a junior front-end developer and AI automation developer in Amman, Jordan. Responsive JavaScript interfaces and n8n workflows with OpenAI, Pinecone RAG and Supabase.",
+    "meta.title": "Mohanad Hussein — Junior Frontend Developer & AI Automation",
+    "meta.description": "Portfolio of Mohanad Hussein, a junior frontend developer in Amman, Jordan. Responsive JavaScript interfaces and AI automation with n8n, OpenAI, Pinecone RAG and Supabase.",
 
     "skip": "Skip to content",
     "nav.aria": "Main navigation",
@@ -21,8 +21,8 @@ const translations = {
 
     "hero.available": "Open to junior roles & freelance",
     "hero.name": "Mohanad Hussein",
-    "hero.title": "Junior Front-End Developer & AI Automation Developer",
-    "hero.bio": "I build responsive web interfaces with JavaScript, HTML and CSS, and practical AI workflows with n8n, OpenAI and Supabase. My main projects are N-Pulse AI, a citizen-report triage system with RAG classification and JWT-protected updates, and Taskora, a task manager with full CRUD and Local Storage.",
+    "hero.title": "Junior Frontend Developer · AI Automation & n8n",
+    "hero.bio": "I build responsive web interfaces with JavaScript, HTML and CSS, and practical AI workflows with n8n, OpenAI and Supabase. My projects include Taskora, a task manager with full CRUD and Local Storage, and N-Pulse AI, a citizen-report triage system with RAG classification and JWT-protected updates.",
     "hero.focusAria": "Focus areas",
     "hero.focus1": "Frontend interfaces",
     "hero.focus2": "n8n workflows",
@@ -35,9 +35,9 @@ const translations = {
 
     "about.label": "About",
     "about.title": "Frontend interfaces, practical automation",
-    "about.p1": "I am a Computer Science graduate and junior front-end developer based in Amman. I build responsive interfaces with JavaScript, HTML and CSS, and I have hands-on experience building AI automation with n8n, OpenAI and Pinecone RAG.",
-    "about.p2": "My main projects are N-Pulse AI, a citizen-report triage system with AI classification, a five-document RAG knowledge base, Supabase storage, and JWT-authenticated employee updates with department-level authorization, and Taskora, a task manager with full CRUD, search, filtering and Local Storage.",
-    "about.p3": "I am looking for a junior front-end or AI automation role where I can keep learning and ship clean, useful work.",
+    "about.p1": "I am a Computer Science graduate and junior frontend developer based in Amman. I build responsive interfaces with JavaScript, HTML and CSS, and I have hands-on experience building AI automation with n8n, OpenAI and Pinecone RAG.",
+    "about.p2": "My main projects are Taskora, a task manager with full CRUD, search, filtering and Local Storage, and N-Pulse AI, a citizen-report triage system with AI classification, a five-document RAG knowledge base, Supabase storage, and JWT-authenticated employee updates with department-level authorization.",
+    "about.p3": "I am looking for a junior frontend or AI automation role where I can keep learning and ship clean, useful work.",
     "about.factsAria": "Quick facts",
     "about.focusLabel": "Focus",
     "about.focusValue": "Frontend development & AI workflow automation",
@@ -48,8 +48,9 @@ const translations = {
     "about.english": "English — Intermediate (strong written communication)",
     "about.statusTitle": "Availability",
     "about.status": "Junior roles & freelance",
-    "about.cvLabel": "CV",
-    "about.cvGeneral": "Download CV (PDF)",
+    "about.cvLabel": "CVs",
+    "about.cvFrontend": "Frontend CV",
+    "about.cvAutomation": "Automation CV",
 
     "projects.label": "Projects",
     "projects.title": "Selected projects",
@@ -148,7 +149,7 @@ const translations = {
 
     "contact.label": "Contact",
     "contact.title": "Let's talk",
-    "contact.text": "I am based in Amman, Jordan and open to junior front-end, web development, AI automation and n8n roles — on-site or remote.",
+    "contact.text": "I am based in Amman, Jordan and open to junior frontend, web development, AI automation and n8n roles — on-site or remote.",
     "contact.emailLabel": "Email",
     "contact.copyEmail": "Copy email",
     "contact.copied": "Email copied",
@@ -160,8 +161,9 @@ const translations = {
     "contact.emailBtn": "Send email",
     "contact.linkedinBtn": "LinkedIn",
     "contact.githubBtn": "GitHub",
-    "contact.cvLabel": "CV",
-    "contact.cvGeneral": "Download CV (PDF)",
+    "contact.cvLabel": "CVs",
+    "contact.cvFrontend": "Frontend CV (PDF)",
+    "contact.cvAutomation": "Automation CV (PDF)",
 
     "footer.top": "Back to top",
     "footer.navAria": "Footer",
@@ -172,8 +174,8 @@ const translations = {
   },
 
   ar: {
-    "meta.title": "مهند حسين — مطوّر واجهات أمامية مبتدئ ومطوّر أتمتة بالذكاء الاصطناعي",
-    "meta.description": "موقع مهند حسين، مطوّر واجهات أمامية وأتمتة بالذكاء الاصطناعي في عمّان، الأردن. واجهات متجاوبة بـ JavaScript وسير عمل n8n باستخدام OpenAI وPinecone RAG وSupabase.",
+    "meta.title": "مهند حسين — مطوّر واجهات أمامية مبتدئ وأتمتة بالذكاء الاصطناعي",
+    "meta.description": "موقع مهند حسين، مطوّر واجهات أمامية مبتدئ في عمّان، الأردن. واجهات متجاوبة بـ JavaScript، وأتمتة بالذكاء الاصطناعي باستخدام n8n وOpenAI وPinecone RAG وSupabase.",
 
     "skip": "انتقل إلى المحتوى",
     "nav.aria": "التنقل الرئيسي",
@@ -188,8 +190,8 @@ const translations = {
 
     "hero.available": "متاح لوظائف المبتدئين والعمل الحر",
     "hero.name": "مهند حسين",
-    "hero.title": "مطوّر واجهات أمامية مبتدئ ومطوّر أتمتة بالذكاء الاصطناعي",
-    "hero.bio": "أبني واجهات ويب متجاوبة بـ JavaScript وHTML وCSS، وسير عمل عملي بالذكاء الاصطناعي باستخدام n8n وOpenAI وSupabase. من مشاريعي الرئيسية N-Pulse AI، نظام لتصنيف بلاغات المواطنين باستخدام RAG وتحديثات محمية بـ JWT، وTaskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وحفظ في Local Storage.",
+    "hero.title": "مطوّر واجهات أمامية مبتدئ · أتمتة بالذكاء الاصطناعي وn8n",
+    "hero.bio": "أبني واجهات ويب متجاوبة بـ JavaScript وHTML وCSS، وسير عمل عملي بالذكاء الاصطناعي باستخدام n8n وOpenAI وSupabase. من مشاريعي Taskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وحفظ في Local Storage، وN-Pulse AI، نظام لتصنيف بلاغات المواطنين باستخدام RAG وتحديثات محمية بـ JWT.",
     "hero.focusAria": "مجالات التركيز",
     "hero.focus1": "واجهات أمامية",
     "hero.focus2": "سير عمل n8n",
@@ -203,7 +205,7 @@ const translations = {
     "about.label": "نبذة",
     "about.title": "واجهات أمامية وأتمتة عملية",
     "about.p1": "أنا خريج علوم حاسوب ومطوّر واجهات أمامية مبتدئ مقيم في عمّان. أبني واجهات متجاوبة بـ JavaScript وHTML وCSS، ولدي خبرة عملية في بناء أتمتة الذكاء الاصطناعي باستخدام n8n وOpenAI وPinecone RAG.",
-    "about.p2": "مشروعاي الرئيسيان هما N-Pulse AI، نظام لتصنيف بلاغات المواطنين يشمل تصنيفًا بالذكاء الاصطناعي، وقاعدة معرفة RAG من خمسة مستندات، وتخزينًا في Supabase، وتحديثات للموظفين محمية بـ JWT مع صلاحيات على مستوى القسم، وTaskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وبحث وتصفية وحفظ في Local Storage.",
+    "about.p2": "مشروعاي الرئيسيان هما Taskora، تطبيق لإدارة المهام بوظائف CRUD كاملة وبحث وتصفية وحفظ في Local Storage، وN-Pulse AI، نظام لتصنيف بلاغات المواطنين يشمل تصنيفًا بالذكاء الاصطناعي، وقاعدة معرفة RAG من خمسة مستندات، وتخزينًا في Supabase، وتحديثات للموظفين محمية بـ JWT مع صلاحيات على مستوى القسم.",
     "about.p3": "أبحث عن فرصة مبتدئ في تطوير الواجهات أو أتمتة الذكاء الاصطناعي لأستمر في التعلّم وتقديم عمل نظيف ومفيد.",
     "about.factsAria": "معلومات سريعة",
     "about.focusLabel": "مجال التركيز",
@@ -215,8 +217,9 @@ const translations = {
     "about.english": "الإنجليزية — متوسط (تواصل كتابي قوي)",
     "about.statusTitle": "الإتاحة",
     "about.status": "وظائف مبتدئين وعمل حر",
-    "about.cvLabel": "السيرة الذاتية",
-    "about.cvGeneral": "تحميل السيرة (PDF)",
+    "about.cvLabel": "السير الذاتية",
+    "about.cvFrontend": "سيرة الواجهات",
+    "about.cvAutomation": "سيرة الأتمتة",
 
     "projects.label": "المشاريع",
     "projects.title": "مشاريع مختارة",
@@ -327,8 +330,9 @@ const translations = {
     "contact.emailBtn": "أرسل بريدًا",
     "contact.linkedinBtn": "LinkedIn",
     "contact.githubBtn": "GitHub",
-    "contact.cvLabel": "السيرة الذاتية",
-    "contact.cvGeneral": "تحميل السيرة (PDF)",
+    "contact.cvLabel": "السير الذاتية",
+    "contact.cvFrontend": "سيرة الواجهات (PDF)",
+    "contact.cvAutomation": "سيرة الأتمتة (PDF)",
 
     "footer.top": "العودة إلى الأعلى",
     "footer.navAria": "روابط التذييل",
