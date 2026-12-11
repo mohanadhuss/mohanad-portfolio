@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background:
+      radial-gradient(680px 380px at 88% 8%, rgba(87, 184, 127, .22), transparent 65%),
+      radial-gradient(520px 320px at 2% 96%, rgba(87, 184, 127, .10), transparent 62%),
+      #14181b;
+    color: #e9e7e0;
+    padding: 74px 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ghost {
+    position: absolute;
+    right: 60px;
+    bottom: 26px;
+    font-size: 210px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: rgba(87, 184, 127, .10);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    font-size: 20px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #57b87f;
+    border: 1px solid rgba(87, 184, 127, .38);
+    background: rgba(87, 184, 127, .08);
+    border-radius: 999px;
+    padding: 8px 18px;
+    margin-bottom: 30px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #57b87f;
+  }
+
+  h1 {
+    font-size: 84px;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: #f2f0e9;
+    margin-bottom: 18px;
+  }
+
+  .role {
+    font-size: 35px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #57b87f;
+    margin-bottom: 26px;
+    max-width: 900px;
+  }
+
+  .meta {
+    font-size: 24px;
+    color: #9aa4a8;
+    letter-spacing: .01em;
+  }
+
+  .meta b { color: #cfd6d3; font-weight: 600; }
+
+  .accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    background: linear-gradient(180deg, #57b87f, rgba(87, 184, 127, .15));
+  }
+</style>
+</head>
+<body>
+  <span class="accent" aria-hidden="true"></span>
+  <span class="ghost" aria-hidden="true">MH.</span>
+
+  <span class="eyebrow">Portfolio</span>
+  <h1>Mohanad Hussein</h1>
+  <p class="role">Junior Front-End Developer &amp;<br>AI Automation Developer</p>
+  <p class="meta"><b>Amman, Jordan</b> &nbsp;·&nbsp; JavaScript &amp; n8n &nbsp;·&nbsp; OpenAI &amp; Pinecone RAG</p>
+</body>
+</html>
